@@ -1,0 +1,1979 @@
+%----------------------------------------------------------------------------------------
+%   Доорх хэсгийг өөрчлөх шаардлагагүй
+%----------------------------------------------------------------------------------------
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+\documentclass[12pt,A4]{report}
+
+\usepackage{fontspec,xltxtra,xunicode}
+\setmainfont[Ligatures=TeX]{Times New Roman}
+\setsansfont{Arial}
+
+% \usepackage[utf8x]{inputenc}
+% \usepackage[mongolian]{babel}
+%\usepackage{natbib}
+\usepackage{geometry}
+
+%\usepackage{fancyheadings} fancyheadings is obsolete: replaced by fancyhdr. JL
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{afterpage}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsbsy}
+\usepackage{dcolumn,array}
+\usepackage{listings}
+\usepackage{tocloft}
+\usepackage{dics}
+\usepackage{nomencl}
+\usepackage{upgreek}
+\newcommand{\argmin}{\arg\!\min}
+\usepackage{mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}%
+\makeatletter
+\usepackage{caption}
+\captionsetup[table]{belowskip=0.5pt}
+\usepackage{subfiles}
+\usepackage{acronym}    
+\renewcommand{\lstlistingname}{Код}
+
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{mdframed}
+\usepackage{cite}
+\usepackage{longtable}
+
+\usepackage{pgfplots}
+\usepackage{enumitem}
+\usepackage{subcaption}
+\pgfplotsset{compat=1.18}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{lightgray}{HTML}{F2F2F2}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.99,0.99,0.99}
+ 
+\lstdefinestyle{mystyle}{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    %basicstyle=\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=false,                 
+    numbers=left,                    
+    numbersep=10pt,                  
+    showspaces=false,                
+    showstringspaces=true,
+    showtabs=false,                  
+    tabsize=2
+}
+ 
+\lstset{style=mystyle, label=DescriptiveLabel} 
+
+\let\oldabs\abs
+\def\abs{\@ifstar{\oldabs}{\oldabs*}}
+\makenomenclature
+\begin{document}
+
+
+%----------------------------------------------------------------------------------------
+%   Өөрийн мэдээллээ оруулах хэсэг
+%----------------------------------------------------------------------------------------
+
+% Дипломийн ажлын сэдэв
+\title{Нейрон сүлжээ ашиглан саадыг тойрон гарах өөрөө суралцдаг автомашины симуляци }
+% Дипломын ажлын англи нэр
+\titleEng{Self-Learning Car Simulation for Obstacle Avoidance using Reinforcement Learning}
+% Өөрийн овог нэрийг бүтнээр нь бичнэ
+\author{Балдоржийн Батбаяр}
+% Өөрийн овгийн эхний үсэг нэрээ бичнэ
+\authorShort{Б. Батбаяр}
+% Удирдагчийн зэрэг цол овгийн эхний үсэг нэр
+\supervisor{А.Амгалан}
+% Хамтарсан удирдагчийн зэрэг цол овгийн эхний үсэг нэр
+\cosupervisor{}
+
+% СиСи дугаар 
+\sisiId{22B1NUM1059}
+% Их сургуулийн нэр
+\university{МОНГОЛ УЛСЫН ИХ СУРГУУЛЬ}
+% Бүрэлдэхүүн сургуулийн нэр
+\faculty{МЭДЭЭЛЛИЙН ТЕХНОЛОГИ, ЭЛЕКТРОНИКИЙН СУРГУУЛЬ}
+% Тэнхимийн нэр
+\department{МЭДЭЭЛЭЛ, КОМПЬЮТЕРЫН УХААНЫ ТЭНХИМ}
+% Зэргийн нэр
+\degreeName{Бакалаврын судалгааны ажил}
+% Суралцаж буй хөтөлбөрийн нэр
+\programeName{Программ хангамж (D061302)}
+% Хэвлэгдсэн газар
+\cityName{Улаанбаатар}
+% Хэвлэгдсэн огноо
+\gradyear{2026 оны 4 дугаар сар}
+
+
+%----------------------------------------------------------------------------------------
+%   Доорх хэсгийг өөрчлөх шаардлагагүй
+%----------------------------------------------------------------------------------------
+\include{main-pre}
+
+% Удиртгалыг оруулж ирэх ба abstract.tex файлд удиртгалаа бичнэ
+\subfile{abstract}
+
+%----------------------------------------------------------------------------------------
+%   Дипломын үндсэн хэсэг эндээс эхэлнэ
+%----------------------------------------------------------------------------------------
+%\addcontentsline{toc}{part}{БҮЛГҮҮД}
+% Шинэ бүлэг
+%\chapter{Оршил}
+%\subfile{or}
+
+\chapter{Онолын судалгаа}
+\subfile{writing.tex}
+
+\chapter{Арга зүй}
+\subfile{methodology.tex}
+
+\subfile{turshilt_dugnelt.tex}
+
+
+
+
+% Мөн кодын эх файлыг шууд оруулж ирж болох бөгөөд доорх командыг бичнэ.
+
+% \lstinputlisting[language=C, firstline=11, lastline=16, caption=Кодын файлаас хэсэгчилж оруулах]{hello.c}
+
+% Мэдээллийн технологи, програм хангамжийн ажлын тайланд алгоримтыг хийсвэр кодын бичиглэлээр оруулах шаардлага гардаг. Дараах жишээгээр (Алгоритм \ref{alg:task_gen}) хийсвэр кодоор хэрхэн бичиж болохыг харуулав. Мөн бичвэр дотроо алгоритмд ашиглаж байгаа $parentId$ хувьсагчийг дурдаж бичиж болдог.
+
+% \makeatletter
+% \newenvironment{megaalgorithm}[1][htb]{%
+%     \renewcommand{\ALG@name}{Алгоритм}% Update algorithm name
+%    \begin{algorithm}[#1]%
+%   }{\end{algorithm}}
+% \makeatother
+
+% \begin{megaalgorithm}
+% \caption{Даалгавар үүсгэх алгоритм}\label{alg:task_gen}
+% \begin{algorithmic}[1]
+% \Function{traverse}{$parentId$}\Comment{parentId--эцэг ойлголтын дугаар}
+% \State $children \gets \Call{getChildConceptIds}{parentId$}
+% \State $childCount \gets children.count$
+% \If{$childCount == 0$}
+% \State \textbf{return}
+% \EndIf
+% \For{$i = 0$ \textbf{to} $childCount$}
+% \State \Call{generateTask}{$children_i$}\Comment{Орчуулгын даалгавар үүсгэх}
+% \EndFor
+% \For{$i = 0$ \textbf{to} $childCount$}
+% \State \Call{traverse}{$children_i$}
+% \EndFor
+% \EndFunction
+% \end{algorithmic}
+% \end{megaalgorithm}
+
+\singlespace
+\addcontentsline{toc}{part}{НОМ ЗҮЙ}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+%----------------------------------------------------------------------------------------
+%   Хавсралтууд эндээс эхэлнэ
+%----------------------------------------------------------------------------------------
+\appendix
+\addcontentsline{toc}{part}{ХАВСРАЛТ}
+
+
+% Хавсралтын нэр. Хавсралт гэдэг үг агуулахгүй
+\chapter{Кодын хэрэгжүүлэлт}
+
+
+\begin{lstlisting}[language=C, caption=Агентын код, frame=single]
+using System.Collections.Generic;
+using Unity.MLAgents;
+using Unity.MLAgents.Actuators;
+using Unity.MLAgents.Sensors;
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody))]
+public class CarAgent : Agent
+{
+    private const float DebugCheckpointSphereRadius = 0.3f;
+    private const float DebugCheckpointDirectionYOffset = 0.2f;
+    private const float DebugCheckpointArrowLength = 0.75f;
+    private const float DebugCheckpointArrowAngle = 25f;
+    private const float DebugCheckpointForwardLength = 1.5f;
+
+    [Header("Checkpoint Parent")]
+    public Transform checkpointParent;
+    [SerializeField] private Transform centerlineCheckpointParent;
+    [SerializeField] private Transform overtakeCheckpointParent;
+
+    private Transform[] checkpoints;
+    private Transform[] nominalLaneCheckpoints;
+    private Transform[] roadCenterlineCheckpoints;
+    private Transform[] overtakeLaneCheckpoints;
+
+    [Header("Car Movement")]
+    public float moveSpeed = 4.5f;
+    public float turnSpeed = 60f;
+    public float checkpointReachDistance = 2.0f;
+    public int lookAheadCheckpointOffset = 1;
+
+    [Header("Lane Keeping")]
+    public float laneWidth = 4.5f;
+    public float progressRewardScale = 0.05f;
+    public float headingRewardScale = 0.01f;
+    public float centerRewardScale = 0.01f;
+    public float stepPenalty = -0.002f;
+    public float turnPenaltyScale = 0.0f;
+
+    [Header("LiDAR Sensor")]
+    [SerializeField] private SyntheticLiDAR lidar;
+
+    [Header("Obstacle Rewards")]
+    public float obstacleProximityPenaltyScale = 0.02f;
+    public float passObstacleBonus = 1.0f;
+    public float obstacleTrackRadius = 10f;
+    public float passBonusFrontThreshold = 1.5f;
+    public float passBonusRearThreshold = 1.0f;
+    public float passBonusLateralThreshold = 6f;
+
+    [Header("Obstacle Avoidance")]
+    public bool useAvoidanceTarget = true;
+    public float avoidanceTriggerDistance = 6f;
+    public float avoidanceLookAheadDistance = 10f;
+    public float avoidanceClearance = 1.5f;
+    public float avoidanceForwardOffset = 3f;
+    public float avoidanceSteeringRewardScale = 0.05f;
+    [Range(0f, 1f)] public float obstacleCenteringRelaxation = 0.85f;
+    public float avoidanceRightPassThreshold = -1.0f;
+    public float avoidanceMinForwardSpeed = 1.0f;
+    public float avoidanceSlowPenaltyScale = 0.01f;
+
+
+    [Header("Dynamic Obstacles")]
+    public bool treatPedestriansAsObstacles = true;
+    public bool treatTrafficCarsAsObstacles = true;
+    public PedestrianController[] pedestriansToReset;
+    public CarAIController[] trafficCarsToReset;
+
+
+    [Header("Episode Safety")]
+    [Tooltip("0 = замын уртаас автоматаар тооцоолно")]
+    public int episodeStepLimit = 0;
+    public float episodeStepLimitSafetyFactor = 2.5f;
+    public float timeoutEpisodePenalty = 2.0f;
+
+
+    [Header("Debug")]
+    public bool drawDebug = true;
+    public bool logEpisodeEndReasons = true;
+
+    private static readonly Color DebugCheckpointColor = Color.magenta;
+    private static readonly Color DebugCheckpointDirectionColor = new Color(0.1f, 1f, 1f, 0.95f);
+    private static readonly Color DebugCheckpointReachColor = new Color(1f, 0f, 1f, 0.2f);
+    private static readonly Color DebugObstacleTrackColor = new Color(1f, 0.5f, 0f, 0.15f);
+
+    private Rigidbody rb;
+    private float[] lidarResults;
+    private Vector3 startPos;
+    private Quaternion startRot;
+
+    private int currentCheckpointIndex;
+    private int episodeStartCheckpointIndex = -1;
+    private float prevDistanceToCheckpoint;
+    private Vector3 lastTargetCpPos;
+    private bool useEpisodeStartCheckpoint;
+    private int activeAvoidanceObstacleId;
+    private int activeAvoidanceSideSign;
+    private bool activeAvoidancePassRight;
+
+    private readonly HashSet<int> passedObstacles = new HashSet<int>();
+    private readonly HashSet<int> obstaclesSeenInFront = new HashSet<int>();
+
+    private int episodeStepCount;
+    private int activeEpisodeStepLimit;
+    private int completedCheckpointCount;
+    private bool episodeSuccess;
+    private bool episodeCollision;
+    private bool episodeTimedOut;
+    private bool episodeStatsRecorded;
+
+    private float lateralDeviationSum;
+    private float maxLateralDeviation;
+    private int laneDepartureStepCount;
+    private float speedSum;
+    private int metricStepCount;
+    private float lastRouteLateralOffset;
+    private int cachedRecommendedStepLimit = -1;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        rb = GetComponent<Rigidbody>();
+        LoadCheckpoints();
+
+        if (lidar == null)
+        {
+            lidar = GetComponent<SyntheticLiDAR>();
+        }
+    }
+
+    private void OnValidate()
+    {
+        episodeStepLimit = Mathf.Max(0, episodeStepLimit);
+
+        if (!Application.isPlaying)
+        {
+            LoadCheckpoints();
+        }
+    }
+
+    private void LoadCheckpoints()
+    {
+        nominalLaneCheckpoints = GetChildrenAsArray(checkpointParent);
+        checkpoints = nominalLaneCheckpoints;
+
+        AutoResolveRouteParents();
+
+        roadCenterlineCheckpoints = GetChildrenAsArray(centerlineCheckpointParent);
+        overtakeLaneCheckpoints = GetChildrenAsArray(overtakeCheckpointParent);
+
+        if (!HasAlignedCheckpointSet(nominalLaneCheckpoints, roadCenterlineCheckpoints))
+        {
+            if (nominalLaneCheckpoints.Length > 0)
+            {
+                Debug.LogWarning(
+                    $"{nameof(CarAgent)} on {name} could not load an aligned road centerline route. Falling back to nominal lane checkpoints for road-frame checks and disabling lane-switch overtaking.");
+            }
+
+            roadCenterlineCheckpoints = nominalLaneCheckpoints;
+            overtakeLaneCheckpoints = new Transform[0];
+            return;
+        }
+
+        if (!HasAlignedCheckpointSet(nominalLaneCheckpoints, overtakeLaneCheckpoints))
+        {
+            if (nominalLaneCheckpoints.Length > 0)
+            {
+                Debug.LogWarning(
+                    $"{nameof(CarAgent)} on {name} could not load an aligned overtake route. Lane-switch overtaking is disabled for this agent.");
+            }
+
+            overtakeLaneCheckpoints = new Transform[0];
+        }
+    }
+
+    private void AutoResolveRouteParents()
+    {
+        if (checkpointParent == null || checkpointParent.parent == null)
+        {
+            return;
+        }
+
+        Transform routeGroup = checkpointParent.parent;
+        if (centerlineCheckpointParent == null)
+        {
+            centerlineCheckpointParent = FindSiblingCheckpointParent(routeGroup, "Centerline_");
+        }
+
+        if (overtakeCheckpointParent == null &&
+            checkpointParent.name.StartsWith("RightLaneCheckpoints_"))
+        {
+            overtakeCheckpointParent = FindSiblingCheckpointParent(
+                routeGroup,
+                "LeftLaneCheckpoints_");
+        }
+    }
+
+    private Transform FindSiblingCheckpointParent(Transform routeGroup, string prefix)
+    {
+        if (routeGroup == null || string.IsNullOrWhiteSpace(prefix))
+        {
+            return null;
+        }
+
+        for (int i = 0; i < routeGroup.childCount; i++)
+        {
+            Transform child = routeGroup.GetChild(i);
+            if (child != null && child.name.StartsWith(prefix))
+            {
+                return child;
+            }
+        }
+
+        return null;
+    }
+
+    private bool HasAlignedCheckpointSet(Transform[] nominalRoute, Transform[] candidateRoute)
+    {
+        return nominalRoute != null &&
+            candidateRoute != null &&
+            nominalRoute.Length > 0 &&
+            candidateRoute.Length == nominalRoute.Length;
+    }
+
+    private Transform[] GetChildrenAsArray(Transform parent)
+    {
+        if (parent == null)
+        {
+            return new Transform[0];
+        }
+
+        int count = parent.childCount;
+        Transform[] result = new Transform[count];
+
+        for (int i = 0; i < count; i++)
+        {
+            result[i] = parent.GetChild(i);
+        }
+
+        return result;
+    }
+
+    private bool IsGrounded()
+    {
+        return Physics.Raycast(transform.position + Vector3.up * 0.5f, Vector3.down, 2.5f);
+    }
+
+    public override void Initialize()
+    {
+        if (rb == null)
+        {
+            rb = GetComponent<Rigidbody>();
+        }
+
+        if (lidar == null)
+        {
+            lidar = GetComponent<SyntheticLiDAR>();
+        }
+
+        LoadCheckpoints();
+
+        if (checkpoints == null || checkpoints.Length == 0)
+        {
+            Debug.LogWarning("Checkpoint олдсонгүй!");
+        }
+
+        if (lidar == null)
+        {
+            Debug.LogError("SyntheticLiDAR component not found! Attach it to this GameObject.");
+        }
+
+        startPos = transform.position;
+        startRot = transform.rotation;
+    }
+
+    public override void OnEpisodeBegin()
+    {
+        transform.position = startPos;
+        transform.rotation = startRot;
+
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+
+        LoadCheckpoints();
+        episodeStartCheckpointIndex = GetClosestCheckpointIndex(transform.position);
+        currentCheckpointIndex = episodeStartCheckpointIndex >= 0
+            ? Mathf.Max(episodeStartCheckpointIndex - Mathf.Max(lookAheadCheckpointOffset, 0), 0)
+            : 0;
+        useEpisodeStartCheckpoint = episodeStartCheckpointIndex >= 0;
+        activeAvoidanceObstacleId = 0;
+        activeAvoidanceSideSign = 0;
+
+        lateralDeviationSum = 0f;
+        maxLateralDeviation = 0f;
+        laneDepartureStepCount = 0;
+        speedSum = 0f;
+        metricStepCount = 0;
+
+        episodeStepCount = 0;
+        completedCheckpointCount = 0;
+        episodeSuccess = false;
+        episodeCollision = false;
+        episodeTimedOut = false;
+        episodeStatsRecorded = false;
+        lastRouteLateralOffset = 0f;
+
+        passedObstacles.Clear();
+        obstaclesSeenInFront.Clear();
+
+        ResetDynamicObstacles();
+
+        if (lidar != null)
+        {
+            lidar.Reseed();
+        }
+
+        Vector3 routeCheckpointPos = GetRouteCheckpointPosition();
+        prevDistanceToCheckpoint = Vector3.Distance(transform.position, routeCheckpointPos);
+        lastTargetCpPos = routeCheckpointPos;
+        activeEpisodeStepLimit = ResolveEpisodeStepLimit();
+
+        if (TryGetRoadFrame(
+                transform.position,
+                out _,
+                out float routeLateralOffset,
+                out _,
+                out _,
+                out _))
+        {
+            lastRouteLateralOffset = routeLateralOffset;
+        }
+    }
+
+    public override void CollectObservations(VectorSensor sensor)
+    {
+        if (rb == null || lidar == null)
+        {
+            AddZeroObservations(sensor);
+            return;
+        }
+
+        sensor.AddObservation(rb.linearVelocity.magnitude / Mathf.Max(moveSpeed, 0.01f));
+
+        GetNavigationTarget(out Vector3 cpPos, out Vector3 cpForward);
+
+        Vector3 toCheckpoint = cpPos - transform.position;
+        Vector3 dirToCheckpoint =
+            toCheckpoint.sqrMagnitude > 1e-6f ? toCheckpoint.normalized : Vector3.zero;
+        Vector3 localDir = transform.InverseTransformDirection(dirToCheckpoint);
+        Vector3 localCheckpointPos = transform.InverseTransformPoint(cpPos);
+
+        sensor.AddObservation(dirToCheckpoint);
+        sensor.AddObservation(Mathf.Clamp01(toCheckpoint.magnitude / 25f));
+        sensor.AddObservation(localDir);
+        sensor.AddObservation(localCheckpointPos.x / Mathf.Max(laneWidth, 0.01f));
+
+        float headingAlignment = Vector3.Dot(transform.forward, cpForward);
+        sensor.AddObservation(headingAlignment);
+
+        Vector3 localVelocity = transform.InverseTransformDirection(rb.linearVelocity);
+        sensor.AddObservation(localVelocity / Mathf.Max(moveSpeed, 0.01f));
+
+        lidarResults = lidar.Scan();
+        for (int i = 0; i < lidar.NumRays; i++)
+        {
+            sensor.AddObservation(lidarResults[i]);
+        }
+
+        sensor.AddObservation(lidar.GetClosestDistance());
+    }
+
+    public override void OnActionReceived(ActionBuffers actions)
+    {
+        if (rb == null)
+        {
+            return;
+        }
+
+        episodeStepCount++;
+
+        if (!IsGrounded())
+        {
+            AddReward(-1f);
+            RecordEpisodeStats();
+            LogEpisodeEnd(
+                "not_grounded",
+                $"centerlineOffset={lastRouteLateralOffset:F2}, reward={GetCumulativeReward():F2}");
+            EndEpisode();
+            return;
+        }
+
+        float forward = Mathf.Clamp(actions.ContinuousActions[0], 0f, 1f);
+        float turn = Mathf.Clamp(actions.ContinuousActions[1], -1f, 1f);
+
+        rb.MovePosition(
+            rb.position + transform.forward * forward * moveSpeed * Time.fixedDeltaTime);
+        rb.MoveRotation(
+            rb.rotation * Quaternion.Euler(0f, turn * turnSpeed * Time.fixedDeltaTime, 0f));
+
+        AddReward(stepPenalty);
+
+        int numLidarRays = lidarResults != null ? lidarResults.Length : 0;
+        bool avoidanceActive = TryGetAvoidanceSteeringSignal(
+            out float closestFrontRay,
+            out float leftAvg,
+            out float rightAvg,
+            out float obstaclePressure,
+            out float preferredTurn);
+        float obstacleFreedom = avoidanceActive ? closestFrontRay : 1f;
+
+        GetNavigationTarget(out Vector3 navigationTargetPos, out Vector3 navigationTargetForward);
+        Vector3 routeCheckpointPos = GetRouteCheckpointPosition();
+        Vector3 routeCheckpointForward = GetRouteCheckpointForward();
+
+        if (Vector3.Distance(routeCheckpointPos, lastTargetCpPos) > 1.0f)
+        {
+            prevDistanceToCheckpoint = Vector3.Distance(transform.position, routeCheckpointPos);
+        }
+
+        lastTargetCpPos = routeCheckpointPos;
+
+        float currentDistance = Vector3.Distance(transform.position, routeCheckpointPos);
+        float progress = prevDistanceToCheckpoint - currentDistance;
+        AddReward(progress * progressRewardScale);
+        prevDistanceToCheckpoint = currentDistance;
+
+        float freedomFactor = Mathf.Clamp(obstacleFreedom, 0.2f, 1f);
+        float heading = Vector3.Dot(transform.forward, navigationTargetForward);
+        AddReward(heading * headingRewardScale * freedomFactor);
+
+        float routeSignedLateralOffset = 0f;
+        float routeLateralOffset = 0f;
+        if (TryGetRoadFrame(
+                transform.position,
+                out float signedRouteLateralOffset,
+                out float absRouteLateralOffset,
+                out _,
+                out _,
+                out _))
+        {
+            routeSignedLateralOffset = signedRouteLateralOffset;
+            routeLateralOffset = absRouteLateralOffset;
+        }
+
+        lastRouteLateralOffset = routeLateralOffset;
+        UpdateEpisodeMetrics(routeLateralOffset);
+
+        float normalizedOffset = Mathf.Clamp01(
+            routeLateralOffset / Mathf.Max(laneWidth * 0.5f, 0.01f));
+        float centerReward = 1f - normalizedOffset;
+        float centeringScale = 1f - (obstacleCenteringRelaxation * obstaclePressure);
+        AddReward(centerReward * centerRewardScale * freedomFactor * centeringScale);
+
+        if (routeLateralOffset > laneWidth)
+        {
+            AddReward(-0.02f * centeringScale);
+        }
+
+        if (routeLateralOffset > laneWidth * 1.5f)
+        {
+            AddReward(-0.05f * centeringScale);
+        }
+
+        // Proximity penalty — саад манай эгнээнд бол бүтэн, зүүн эгнээнд бол хөнгөвчлөгдсөн
+        float proximityScale = avoidanceActive ? 1.0f : 0.25f;
+        float maxDanger = 0f;
+        for (int i = 0; i < numLidarRays; i++)
+        {
+            float distanceRatio = lidarResults[i];
+            if (distanceRatio >= 1f)
+            {
+                continue;
+            }
+
+            float centerOffset = Mathf.Abs(i - (numLidarRays - 1) / 2f);
+            float maxOffset = (numLidarRays - 1) / 4f;
+            if (centerOffset > maxOffset)
+            {
+                continue;
+            }
+
+            float angleWeight = 1f - (centerOffset / Mathf.Max(maxOffset, 1f));
+            float danger = (1f - distanceRatio) * angleWeight;
+            if (danger > maxDanger)
+            {
+                maxDanger = danger;
+            }
+        }
+
+        if (maxDanger > 0f)
+        {
+            AddReward(-obstacleProximityPenaltyScale * maxDanger * maxDanger * proximityScale);
+        }
+
+        if (avoidanceActive && numLidarRays > 1)
+        {
+            float steeringAlignment = Mathf.Clamp(preferredTurn * turn, -1f, 1f);
+            float gapBias = Mathf.Abs(leftAvg - rightAvg);
+            float steeringRewardScale = avoidanceSteeringRewardScale * (1f + gapBias);
+            AddReward(steeringAlignment * steeringRewardScale * obstaclePressure);
+
+            float avoidanceForwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward);
+            if (avoidanceForwardSpeed < avoidanceMinForwardSpeed)
+            {
+                float normalizedSpeed = Mathf.Clamp01(
+                    avoidanceForwardSpeed / Mathf.Max(avoidanceMinForwardSpeed, 0.01f));
+                AddReward(-avoidanceSlowPenaltyScale * obstaclePressure * (1f - normalizedSpeed));
+            }
+        }
+
+
+
+        float minRay = lidarResults != null ? lidar.GetClosestDistance() : 1f;
+        if (minRay > 0.5f && minRay < 1f)
+        {
+            AddReward(0.005f);
+        }
+
+        TrackAndRewardPassedObstacles(routeLateralOffset);
+
+        Vector3 toCp = routeCheckpointPos - transform.position;
+        float dotForward = Vector3.Dot(toCp, routeCheckpointForward);
+        bool passedBeside = dotForward < 0f && currentDistance < laneWidth * 2f;
+
+        if (currentDistance < checkpointReachDistance || passedBeside)
+        {
+            AddReward(1.0f);
+            int maxCount = checkpoints != null ? checkpoints.Length : 0;
+            bool isLoopRoute = IsLoopRoute();
+            completedCheckpointCount++;
+
+            if (maxCount > 0 &&
+                isLoopRoute &&
+                completedCheckpointCount >= maxCount)
+            {
+                episodeSuccess = true;
+                AddReward(5.0f);
+                RecordEpisodeStats();
+                LogEpisodeEnd(
+                    "success",
+                    $"checkpointIndex={currentCheckpointIndex}, totalCheckpoints={maxCount}, reward={GetCumulativeReward():F2}");
+                EndEpisode();
+                return;
+            }
+
+            if (useEpisodeStartCheckpoint)
+            {
+                useEpisodeStartCheckpoint = false;
+                currentCheckpointIndex = lookAheadCheckpointOffset > 0
+                    ? episodeStartCheckpointIndex
+                    : episodeStartCheckpointIndex + 1;
+            }
+            else
+            {
+                currentCheckpointIndex++;
+            }
+
+            if (maxCount > 0 && isLoopRoute)
+            {
+                currentCheckpointIndex = Mod(currentCheckpointIndex, maxCount);
+            }
+            else if (currentCheckpointIndex >= maxCount)
+            {
+                episodeSuccess = true;
+                AddReward(5.0f);
+                RecordEpisodeStats();
+                LogEpisodeEnd(
+                    "success",
+                    $"checkpointIndex={currentCheckpointIndex}, totalCheckpoints={maxCount}, reward={GetCumulativeReward():F2}");
+                EndEpisode();
+                return;
+            }
+
+
+            prevDistanceToCheckpoint = Vector3.Distance(
+                transform.position,
+                GetRouteCheckpointPosition());
+        }
+
+        if (activeEpisodeStepLimit > 0 && episodeStepCount >= activeEpisodeStepLimit)
+        {
+            episodeTimedOut = true;
+            AddReward(-timeoutEpisodePenalty);
+            RecordEpisodeStats();
+            LogEpisodeEnd(
+                "timeout",
+                $"stepLimit={activeEpisodeStepLimit}, configuredStepLimit={episodeStepLimit}, reward={GetCumulativeReward():F2}");
+            EndEpisode();
+        }
+    }
+
+    private void TrackAndRewardPassedObstacles(float currentRouteLateralOffset)
+    {
+        if (!TryGetNominalLaneFrame(
+                transform.position,
+                out _,
+                out _,
+                out Vector3 projectedPoint,
+                out Vector3 routeTangent,
+                out Vector3 routeRight))
+        {
+            return;
+        }
+
+        LayerMask trackMask = GetObstacleTrackMask();
+        Collider[] hits = Physics.OverlapSphere(
+            transform.position,
+            obstacleTrackRadius,
+            trackMask,
+            QueryTriggerInteraction.Ignore);
+        HashSet<int> seenObstacleIds = new HashSet<int>();
+
+        for (int i = 0; i < hits.Length; i++)
+        {
+            GameObject obstacleRoot = ResolveObstacleRoot(hits[i]);
+            if (obstacleRoot == null || obstacleRoot == gameObject)
+            {
+                continue;
+            }
+
+            int obstacleId = obstacleRoot.GetInstanceID();
+            if (!seenObstacleIds.Add(obstacleId))
+            {
+                continue;
+            }
+
+            if (passedObstacles.Contains(obstacleId))
+            {
+                continue;
+            }
+
+            Vector3 flatObstaclePosition = new Vector3(
+                obstacleRoot.transform.position.x,
+                projectedPoint.y,
+                obstacleRoot.transform.position.z);
+            Vector3 obstacleOffset = flatObstaclePosition - projectedPoint;
+            float routeForwardDistance = Vector3.Dot(obstacleOffset, routeTangent);
+            float routeLateralOffset = Vector3.Dot(obstacleOffset, routeRight);
+
+            if (Mathf.Abs(routeLateralOffset) > passBonusLateralThreshold)
+            {
+                continue;
+            }
+
+            if (routeForwardDistance > passBonusFrontThreshold)
+            {
+                obstaclesSeenInFront.Add(obstacleId);
+                continue;
+            }
+
+            if (routeForwardDistance < -passBonusRearThreshold &&
+                obstaclesSeenInFront.Contains(obstacleId))
+            {
+                obstaclesSeenInFront.Remove(obstacleId);
+                passedObstacles.Add(obstacleId);
+                if (currentRouteLateralOffset <= laneWidth)
+                {
+                    AddReward(passObstacleBonus);
+                }
+            }
+        }
+    }
+
+    private void ResetDynamicObstacles()
+    {
+        if (pedestriansToReset != null)
+        {
+            for (int i = 0; i < pedestriansToReset.Length; i++)
+            {
+                if (pedestriansToReset[i] != null)
+                {
+                    pedestriansToReset[i].ResetPedestrian();
+                }
+            }
+        }
+
+        if (trafficCarsToReset != null)
+        {
+            for (int i = 0; i < trafficCarsToReset.Length; i++)
+            {
+                if (trafficCarsToReset[i] != null)
+                {
+                    trafficCarsToReset[i].RespawnAtRouteStart();
+                }
+            }
+        }
+    }
+
+    public override void Heuristic(in ActionBuffers actionsOut)
+    {
+        var a = actionsOut.ContinuousActions;
+        a[0] = Mathf.Max(0f, Input.GetAxis("Vertical"));
+        a[1] = Input.GetAxis("Horizontal");
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (IsWallCollision(collision) || ResolveObstacleRoot(collision.collider) != null)
+        {
+            episodeCollision = true;
+            AddReward(-3.0f);
+            RecordEpisodeStats();
+            string colliderName = collision.collider != null ? collision.collider.name : "unknown";
+            LogEpisodeEnd("collision", $"collider={colliderName}, reward={GetCumulativeReward():F2}");
+            EndEpisode();
+        }
+    }
+
+    private Transform GetCurrentCheckpoint()
+    {
+        return GetRouteTargetCheckpoint();
+    }
+
+    private int GetRouteTargetIndex()
+    {
+        if (checkpoints == null || checkpoints.Length == 0)
+        {
+            return -1;
+        }
+
+        int targetIndex = useEpisodeStartCheckpoint &&
+            episodeStartCheckpointIndex >= 0 &&
+            episodeStartCheckpointIndex < checkpoints.Length
+            ? episodeStartCheckpointIndex
+            : currentCheckpointIndex + Mathf.Max(lookAheadCheckpointOffset, 0);
+
+        if (IsLoopRoute())
+        {
+            return Mod(targetIndex, checkpoints.Length);
+        }
+
+        return Mathf.Clamp(targetIndex, 0, checkpoints.Length - 1);
+    }
+
+    private Transform GetRouteTargetCheckpoint()
+    {
+        int targetIndex = GetRouteTargetIndex();
+        if (targetIndex < 0 ||
+            checkpoints == null ||
+            targetIndex >= checkpoints.Length)
+        {
+            return null;
+        }
+
+        return checkpoints[targetIndex];
+    }
+
+    private void GetNavigationTarget(out Vector3 targetPosition, out Vector3 targetForward)
+    {
+        if (TryGetAvoidanceTarget(out targetPosition, out targetForward))
+        {
+            return;
+        }
+
+        Transform routeTarget = GetRouteTargetCheckpoint();
+        targetPosition = routeTarget != null ? routeTarget.position : transform.position;
+        if (routeTarget == null)
+        {
+            targetForward = transform.forward;
+            return;
+        }
+
+        Vector3 flatForward = Vector3.ProjectOnPlane(routeTarget.forward, Vector3.up);
+        targetForward = flatForward.sqrMagnitude > 0.0001f
+            ? flatForward.normalized
+            : transform.forward;
+    }
+
+    private bool TryGetOvertakeTargetCheckpoint(out Transform checkpoint)
+    {
+        checkpoint = null;
+        if (!CanUseLaneSwitchOvertake())
+        {
+            return false;
+        }
+
+        return TryGetCheckpointAtIndex(overtakeLaneCheckpoints, GetRouteTargetIndex(), out checkpoint);
+    }
+
+    private bool TryGetCheckpointAtIndex(int index, out Transform checkpoint)
+    {
+        return TryGetCheckpointAtIndex(checkpoints, index, out checkpoint);
+    }
+
+    private bool TryGetCheckpointAtIndex(
+        Transform[] routeCheckpoints,
+        int index,
+        out Transform checkpoint)
+    {
+        checkpoint = null;
+        if (routeCheckpoints == null || routeCheckpoints.Length == 0)
+        {
+            return false;
+        }
+
+        int resolvedIndex = index;
+        if (IsLoopRoute(routeCheckpoints))
+        {
+            resolvedIndex = Mod(index, routeCheckpoints.Length);
+        }
+        else if (index < 0 || index >= routeCheckpoints.Length)
+        {
+            return false;
+        }
+
+        checkpoint = routeCheckpoints[resolvedIndex];
+        return checkpoint != null;
+    }
+
+    private bool TryGetRouteSegment(
+        Transform[] routeCheckpoints,
+        int fromIndex,
+        int toIndex,
+        out Vector3 start,
+        out Vector3 end)
+    {
+        start = Vector3.zero;
+        end = Vector3.zero;
+
+        if (!TryGetCheckpointAtIndex(routeCheckpoints, fromIndex, out Transform fromCheckpoint) ||
+            !TryGetCheckpointAtIndex(routeCheckpoints, toIndex, out Transform toCheckpoint))
+        {
+            return false;
+        }
+
+        start = fromCheckpoint.position;
+        end = toCheckpoint.position;
+
+        Vector3 flatSegment = Vector3.ProjectOnPlane(end - start, Vector3.up);
+        return flatSegment.sqrMagnitude > 0.0001f;
+    }
+
+    private bool TryEvaluateRouteSegment(
+        Vector3 worldPosition,
+        Vector3 start,
+        Vector3 end,
+        out float signedLateralOffset,
+        out float absLateralOffset,
+        out float forwardDistance,
+        out Vector3 projectedPoint,
+        out Vector3 tangent,
+        out Vector3 right)
+    {
+        signedLateralOffset = 0f;
+        absLateralOffset = 0f;
+        forwardDistance = 0f;
+        projectedPoint = worldPosition;
+        tangent = Vector3.forward;
+        right = Vector3.right;
+
+        Vector3 flatPosition = new Vector3(worldPosition.x, worldPosition.y, worldPosition.z);
+        Vector3 flatStart = new Vector3(start.x, worldPosition.y, start.z);
+        Vector3 flatEnd = new Vector3(end.x, worldPosition.y, end.z);
+        Vector3 flatSegment = flatEnd - flatStart;
+        float segmentLength = flatSegment.magnitude;
+        if (segmentLength < 0.0001f)
+        {
+            return false;
+        }
+
+        tangent = flatSegment / segmentLength;
+        right = Vector3.Cross(Vector3.up, tangent);
+        if (right.sqrMagnitude < 0.0001f)
+        {
+            right = Vector3.right;
+        }
+        else
+        {
+            right.Normalize();
+        }
+
+        float alongDistance = Mathf.Clamp(
+            Vector3.Dot(flatPosition - flatStart, tangent),
+            0f,
+            segmentLength);
+        projectedPoint = flatStart + tangent * alongDistance;
+        Vector3 lateralVector = flatPosition - projectedPoint;
+        signedLateralOffset = Vector3.Dot(lateralVector, right);
+        absLateralOffset = Mathf.Abs(signedLateralOffset);
+        forwardDistance = alongDistance;
+        return true;
+    }
+
+    private int GetRouteFrameAnchorIndex(Transform[] routeCheckpoints)
+    {
+        if (routeCheckpoints == null || routeCheckpoints.Length == 0)
+        {
+            return -1;
+        }
+
+        if (IsLoopRoute(routeCheckpoints))
+        {
+            return Mod(currentCheckpointIndex, routeCheckpoints.Length);
+        }
+
+        return Mathf.Clamp(currentCheckpointIndex, 0, routeCheckpoints.Length - 1);
+    }
+
+    private bool TryGetRouteFrame(
+        Vector3 worldPosition,
+        Transform[] routeCheckpoints,
+        out float signedLateralOffset,
+        out float absLateralOffset,
+        out Vector3 projectedPoint,
+        out Vector3 tangent,
+        out Vector3 right)
+    {
+        signedLateralOffset = 0f;
+        absLateralOffset = 0f;
+        projectedPoint = worldPosition;
+        tangent = Vector3.forward;
+        right = Vector3.right;
+
+        int routeAnchorIndex = GetRouteFrameAnchorIndex(routeCheckpoints);
+        bool hasCandidate = false;
+        float bestAbsOffset = float.PositiveInfinity;
+
+        if (routeAnchorIndex >= 0)
+        {
+            if (TryGetRouteSegment(
+                    routeCheckpoints,
+                    routeAnchorIndex - 1,
+                    routeAnchorIndex,
+                    out Vector3 previousStart,
+                    out Vector3 previousEnd) &&
+                TryEvaluateRouteSegment(
+                    worldPosition,
+                    previousStart,
+                    previousEnd,
+                    out float previousSignedOffset,
+                    out float previousAbsOffset,
+                    out _,
+                    out Vector3 previousProjectedPoint,
+                    out Vector3 previousTangent,
+                    out Vector3 previousRight))
+            {
+                hasCandidate = true;
+                bestAbsOffset = previousAbsOffset;
+                signedLateralOffset = previousSignedOffset;
+                absLateralOffset = previousAbsOffset;
+                projectedPoint = previousProjectedPoint;
+                tangent = previousTangent;
+                right = previousRight;
+            }
+
+            if (TryGetRouteSegment(
+                    routeCheckpoints,
+                    routeAnchorIndex,
+                    routeAnchorIndex + 1,
+                    out Vector3 nextStart,
+                    out Vector3 nextEnd) &&
+                TryEvaluateRouteSegment(
+                    worldPosition,
+                    nextStart,
+                    nextEnd,
+                    out float nextSignedOffset,
+                    out float nextAbsOffset,
+                    out _,
+                    out Vector3 nextProjectedPoint,
+                    out Vector3 nextTangent,
+                    out Vector3 nextRight) &&
+                (!hasCandidate || nextAbsOffset < bestAbsOffset))
+            {
+                hasCandidate = true;
+                bestAbsOffset = nextAbsOffset;
+                signedLateralOffset = nextSignedOffset;
+                absLateralOffset = nextAbsOffset;
+                projectedPoint = nextProjectedPoint;
+                tangent = nextTangent;
+                right = nextRight;
+            }
+        }
+
+        if (hasCandidate)
+        {
+            return true;
+        }
+
+        if (!TryGetCheckpointAtIndex(routeCheckpoints, routeAnchorIndex, out Transform routeAnchor))
+        {
+            return false;
+        }
+
+        tangent = Vector3.ProjectOnPlane(routeAnchor.forward, Vector3.up);
+        if (tangent.sqrMagnitude < 0.0001f)
+        {
+            tangent = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
+        }
+
+        if (tangent.sqrMagnitude < 0.0001f)
+        {
+            tangent = Vector3.forward;
+        }
+        else
+        {
+            tangent.Normalize();
+        }
+
+        right = Vector3.Cross(Vector3.up, tangent);
+        if (right.sqrMagnitude < 0.0001f)
+        {
+            right = Vector3.right;
+        }
+        else
+        {
+            right.Normalize();
+        }
+
+        Vector3 flatPosition = new Vector3(worldPosition.x, worldPosition.y, worldPosition.z);
+        projectedPoint = new Vector3(routeAnchor.position.x, worldPosition.y, routeAnchor.position.z);
+        signedLateralOffset = Vector3.Dot(flatPosition - projectedPoint, right);
+        absLateralOffset = Mathf.Abs(signedLateralOffset);
+        return true;
+    }
+
+    private bool TryGetNominalLaneFrame(
+        Vector3 worldPosition,
+        out float signedLateralOffset,
+        out float absLateralOffset,
+        out Vector3 projectedPoint,
+        out Vector3 tangent,
+        out Vector3 right)
+    {
+        return TryGetRouteFrame(
+            worldPosition,
+            checkpoints,
+            out signedLateralOffset,
+            out absLateralOffset,
+            out projectedPoint,
+            out tangent,
+            out right);
+    }
+
+    private bool TryGetRoadFrame(
+        Vector3 worldPosition,
+        out float signedLateralOffset,
+        out float absLateralOffset,
+        out Vector3 projectedPoint,
+        out Vector3 tangent,
+        out Vector3 right)
+    {
+        return TryGetRouteFrame(
+            worldPosition,
+            roadCenterlineCheckpoints,
+            out signedLateralOffset,
+            out absLateralOffset,
+            out projectedPoint,
+            out tangent,
+            out right);
+    }
+
+    private bool CanUseLaneSwitchOvertake()
+    {
+        return useAvoidanceTarget && HasAlignedCheckpointSet(checkpoints, overtakeLaneCheckpoints);
+    }
+
+    private bool TryGetAvoidanceSteeringSignal(
+        out float closestFrontRay,
+        out float leftAverage,
+        out float rightAverage,
+        out float obstaclePressure,
+        out float preferredTurn)
+    {
+        closestFrontRay = 1f;
+        leftAverage = 1f;
+        rightAverage = 1f;
+        obstaclePressure = 0f;
+        preferredTurn = 0f;
+
+        if (!CanUseLaneSwitchOvertake() ||
+            lidarResults == null ||
+            lidarResults.Length == 0 ||
+            lidar == null)
+        {
+            ClearAvoidanceState();
+            return false;
+        }
+
+        int numLidarRays = lidarResults.Length;
+        int mid = numLidarRays / 2;
+        int sideWindow = Mathf.Max(1, numLidarRays / 4);
+        int startIdx = Mathf.Max(0, mid - sideWindow);
+        int endIdx = Mathf.Min(numLidarRays - 1, mid + sideWindow);
+
+        float leftSum = 0f;
+        float rightSum = 0f;
+        int leftCount = 0;
+        int rightCount = 0;
+
+        for (int i = startIdx; i < mid; i++)
+        {
+            leftSum += lidarResults[i];
+            leftCount++;
+            closestFrontRay = Mathf.Min(closestFrontRay, lidarResults[i]);
+        }
+
+        for (int i = mid; i <= endIdx; i++)
+        {
+            rightSum += lidarResults[i];
+            rightCount++;
+            closestFrontRay = Mathf.Min(closestFrontRay, lidarResults[i]);
+        }
+
+        leftAverage = leftCount > 0 ? leftSum / leftCount : 1f;
+        rightAverage = rightCount > 0 ? rightSum / rightCount : 1f;
+
+        float triggerRatio = GetAvoidanceTriggerRatio();
+        if (closestFrontRay >= triggerRatio)
+        {
+            ClearAvoidanceState();
+            return false;
+        }
+
+        if (!TryGetNearestFrontObstacle(
+                out GameObject obstacleRoot,
+                out float obstacleForwardDistance,
+                out float obstacleSignedLateral,
+                out _,
+                out _,
+                out _))
+        {
+            ClearAvoidanceState();
+            return false;
+        }
+
+        if (obstacleForwardDistance > avoidanceTriggerDistance)
+        {
+            ClearAvoidanceState();
+            return false;
+        }
+
+        obstaclePressure = 1f - Mathf.Clamp01(closestFrontRay / Mathf.Max(triggerRatio, 0.01f));
+        activeAvoidanceObstacleId = obstacleRoot.GetInstanceID();
+
+        // Саад тодорхой ЗҮҮН талд байвал (threshold: laneWidth * 0.25)
+        // → БАРУУН руу эргэх (overtake хэрэггүй)
+        float leftSideThreshold = -laneWidth * 0.25f;
+        if (obstacleSignedLateral < leftSideThreshold)
+        {
+            activeAvoidancePassRight = true;
+            activeAvoidanceSideSign = 1;
+            preferredTurn = 1f;
+            return true;
+        }
+
+        // Саад БАРУУН талд эсвэл ТӨВ-д → ЗҮҮН руу overtake
+        if (!TryGetOvertakeTargetCheckpoint(out Transform overtakeCheckpoint))
+        {
+            ClearAvoidanceState();
+            return false;
+        }
+
+        activeAvoidancePassRight = false;
+        Vector3 localOvertakeTarget = transform.InverseTransformPoint(overtakeCheckpoint.position);
+        activeAvoidanceSideSign = localOvertakeTarget.x > 0f ? 1 : -1;
+        preferredTurn = activeAvoidanceSideSign != 0 ? activeAvoidanceSideSign : -1f;
+
+        return true;
+    }
+
+    private float GetAvoidanceTriggerRatio()
+    {
+        if (lidar == null || lidar.maxRange <= 0.01f)
+        {
+            return 1f;
+        }
+
+        return Mathf.Clamp01(avoidanceTriggerDistance / lidar.maxRange);
+    }
+
+    private bool TryGetAvoidanceTarget(out Vector3 targetPosition, out Vector3 targetForward)
+    {
+        targetPosition = Vector3.zero;
+        targetForward = transform.forward;
+
+        if (!CanUseLaneSwitchOvertake())
+        {
+            return false;
+        }
+
+        bool avoidanceActive = TryGetAvoidanceSteeringSignal(
+            out _,
+            out _,
+            out _,
+            out _,
+            out _);
+        if (!avoidanceActive)
+        {
+            return false;
+        }
+
+        // Саад ЗҮҮН талд → checkpoint хэвийн, чиглэлийг зөөлөн БАРУУН руу эргүүлнэ
+        if (activeAvoidancePassRight)
+        {
+            Vector3 cpPos = GetRouteCheckpointPosition();
+            Vector3 cpFwd = GetRouteCheckpointForward();
+            Vector3 cpRight = Vector3.Cross(Vector3.up, cpFwd).normalized;
+            targetPosition = cpPos;
+            // Чиглэлийг баруун тийш ~15° нэмэлт хазайлт
+            targetForward = (cpFwd + cpRight * 0.25f).normalized;
+            return true;
+        }
+
+        // Саад БАРУУН талд → overtake checkpoint руу чиглүүлнэ
+        if (!TryGetOvertakeTargetCheckpoint(out Transform overtakeCheckpoint))
+        {
+            ClearAvoidanceState();
+            return false;
+        }
+
+        targetPosition = overtakeCheckpoint.position;
+
+        Vector3 flatDirection = targetPosition - transform.position;
+        flatDirection.y = 0f;
+        if (flatDirection.sqrMagnitude < 0.0001f)
+        {
+            flatDirection = Vector3.ProjectOnPlane(overtakeCheckpoint.forward, Vector3.up);
+            if (flatDirection.sqrMagnitude < 0.0001f)
+            {
+                return false;
+            }
+        }
+
+        targetForward = flatDirection.normalized;
+        return true;
+    }
+
+    private bool TryGetNearestFrontObstacle(
+        out GameObject obstacleRoot,
+        out float obstacleForwardDistance,
+        out float obstacleSignedLateralOffset,
+        out Vector3 obstacleProjectedPoint,
+        out Vector3 routeTangent,
+        out Vector3 routeRight)
+    {
+        obstacleRoot = null;
+        obstacleForwardDistance = 0f;
+        obstacleSignedLateralOffset = 0f;
+        obstacleProjectedPoint = transform.position;
+        routeTangent = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
+        if (routeTangent.sqrMagnitude < 0.0001f)
+        {
+            routeTangent = Vector3.forward;
+        }
+        else
+        {
+            routeTangent.Normalize();
+        }
+
+        routeRight = Vector3.Cross(Vector3.up, routeTangent);
+        if (routeRight.sqrMagnitude < 0.0001f)
+        {
+            routeRight = Vector3.right;
+        }
+        else
+        {
+            routeRight.Normalize();
+        }
+
+        if (!TryGetNominalLaneFrame(
+                transform.position,
+                out _,
+                out _,
+                out Vector3 routeProjectedPoint,
+                out routeTangent,
+                out routeRight))
+        {
+            return false;
+        }
+
+        LayerMask trackMask = GetObstacleTrackMask();
+        float searchRadius = Mathf.Max(obstacleTrackRadius, avoidanceLookAheadDistance);
+        float laneThreshold = Mathf.Max(laneWidth * 0.35f, 0.01f);
+        Collider[] hits = Physics.OverlapSphere(
+            transform.position,
+            searchRadius,
+            trackMask,
+            QueryTriggerInteraction.Ignore);
+        HashSet<int> seenObstacleIds = new HashSet<int>();
+        float bestScore = float.PositiveInfinity;
+
+        for (int i = 0; i < hits.Length; i++)
+        {
+            GameObject candidateRoot = ResolveObstacleRoot(hits[i]);
+            if (candidateRoot == null || candidateRoot == gameObject)
+            {
+                continue;
+            }
+
+            int candidateId = candidateRoot.GetInstanceID();
+            if (!seenObstacleIds.Add(candidateId))
+            {
+                continue;
+            }
+
+            Vector3 flatCandidatePosition = new Vector3(
+                candidateRoot.transform.position.x,
+                routeProjectedPoint.y,
+                candidateRoot.transform.position.z);
+            Vector3 candidateOffset = flatCandidatePosition - routeProjectedPoint;
+            float candidateForwardDistance = Vector3.Dot(candidateOffset, routeTangent);
+            if (candidateForwardDistance <= 0f ||
+                candidateForwardDistance > avoidanceLookAheadDistance)
+            {
+                continue;
+            }
+
+            float candidateSignedLateralOffset = Vector3.Dot(candidateOffset, routeRight);
+            if (Mathf.Abs(candidateSignedLateralOffset) > laneThreshold)
+            {
+                continue;
+            }
+
+            // Зүүн эгнээний (эсрэг чиглэлийн) саадыг алгасах
+            // Road centerline ашиглан саад аль талд байгааг шалгана
+            if (HasAlignedCheckpointSet(checkpoints, roadCenterlineCheckpoints))
+            {
+                int centerAnchor = GetRouteFrameAnchorIndex(roadCenterlineCheckpoints);
+                if (centerAnchor >= 0 && centerAnchor < roadCenterlineCheckpoints.Length &&
+                    roadCenterlineCheckpoints[centerAnchor] != null)
+                {
+                    Vector3 centerPos = roadCenterlineCheckpoints[centerAnchor].position;
+                    Vector3 obstacleFromCenter = flatCandidatePosition -
+                        new Vector3(centerPos.x, routeProjectedPoint.y, centerPos.z);
+                    float sideOfCenter = Vector3.Dot(obstacleFromCenter, routeRight);
+
+                    // Саад замын голоос зүүн талд (sideOfCenter < 0) байвал
+                    // → эсрэг эгнээний саад → алгасах
+                    if (sideOfCenter < -laneWidth * 0.15f)
+                    {
+                        continue;
+                    }
+                }
+            }
+
+            float candidateScore =
+                candidateForwardDistance + (Mathf.Abs(candidateSignedLateralOffset) * 0.5f);
+            if (candidateScore >= bestScore)
+            {
+                continue;
+            }
+
+            bestScore = candidateScore;
+            obstacleRoot = candidateRoot;
+            obstacleForwardDistance = candidateForwardDistance;
+            obstacleSignedLateralOffset = candidateSignedLateralOffset;
+            obstacleProjectedPoint = routeProjectedPoint + (routeTangent * candidateForwardDistance);
+        }
+
+        return obstacleRoot != null;
+    }
+
+    private void ClearAvoidanceState()
+    {
+        activeAvoidanceObstacleId = 0;
+        activeAvoidanceSideSign = 0;
+        activeAvoidancePassRight = false;
+    }
+
+    private int GetClosestCheckpointIndex(Vector3 position)
+    {
+        if (checkpoints == null || checkpoints.Length == 0)
+        {
+            return -1;
+        }
+
+        int closestIndex = 0;
+        float closestDistanceSqr = float.PositiveInfinity;
+
+        for (int i = 0; i < checkpoints.Length; i++)
+        {
+            if (checkpoints[i] == null)
+            {
+                continue;
+            }
+
+            float distanceSqr = (checkpoints[i].position - position).sqrMagnitude;
+            if (distanceSqr < closestDistanceSqr)
+            {
+                closestDistanceSqr = distanceSqr;
+                closestIndex = i;
+            }
+        }
+
+        return closestIndex;
+    }
+
+    private bool IsLoopRoute()
+    {
+        return IsLoopRoute(checkpoints);
+    }
+
+    private bool IsLoopRoute(Transform[] routeCheckpoints)
+    {
+        if (routeCheckpoints == null || routeCheckpoints.Length < 3)
+        {
+            return false;
+        }
+
+        float loopClosureDistance = Mathf.Max(checkpointReachDistance * 2f, 5f);
+        return Vector3.Distance(
+                   routeCheckpoints[0].position,
+                   routeCheckpoints[routeCheckpoints.Length - 1].position) <= loopClosureDistance;
+    }
+
+    private static int Mod(int value, int modulus)
+    {
+        if (modulus <= 0)
+        {
+            return 0;
+        }
+
+        int remainder = value % modulus;
+        return remainder < 0 ? remainder + modulus : remainder;
+    }
+
+    private Vector3 GetRouteCheckpointPosition()
+    {
+        Transform cp = GetRouteTargetCheckpoint();
+        return cp != null ? cp.position : transform.position;
+    }
+
+    private Vector3 GetRouteCheckpointForward()
+    {
+        Transform cp = GetRouteTargetCheckpoint();
+        return cp != null ? cp.forward : transform.forward;
+    }
+
+    private LayerMask GetObstacleTrackMask()
+    {
+        if (lidar != null && lidar.obstacleMask.value != 0)
+        {
+            return lidar.obstacleMask;
+        }
+
+        return Physics.AllLayers;
+    }
+
+    private GameObject ResolveObstacleRoot(Collider collider)
+    {
+        if (collider == null)
+        {
+            return null;
+        }
+
+        if (treatPedestriansAsObstacles)
+        {
+            PedestrianController pedestrian = collider.GetComponentInParent<PedestrianController>();
+            if (pedestrian != null && pedestrian.gameObject != gameObject)
+            {
+                return pedestrian.gameObject;
+            }
+        }
+
+        if (treatTrafficCarsAsObstacles)
+        {
+            CarAIController trafficCar = collider.GetComponentInParent<CarAIController>();
+            if (trafficCar != null && trafficCar.gameObject != gameObject)
+            {
+                return trafficCar.gameObject;
+            }
+        }
+
+        if (collider.gameObject.CompareTag("Obstacle"))
+        {
+            return collider.gameObject;
+        }
+
+        if (collider.attachedRigidbody != null &&
+            collider.attachedRigidbody.gameObject != gameObject &&
+            collider.attachedRigidbody.gameObject.CompareTag("Obstacle"))
+        {
+            return collider.attachedRigidbody.gameObject;
+        }
+
+        Transform root = collider.transform.root;
+        if (root != null &&
+            root.gameObject != gameObject &&
+            root.gameObject.CompareTag("Obstacle"))
+        {
+            return root.gameObject;
+        }
+
+        return null;
+    }
+
+    private bool IsWallCollision(Collision collision)
+    {
+        if (collision == null)
+        {
+            return false;
+        }
+
+        if (collision.gameObject.CompareTag("Wall"))
+        {
+            return true;
+        }
+
+        Transform root = collision.transform.root;
+        return root != null && root.gameObject.CompareTag("Wall");
+    }
+
+    private void AddZeroObservations(VectorSensor sensor)
+    {
+        sensor.AddObservation(0f);
+        sensor.AddObservation(Vector3.zero);
+        sensor.AddObservation(0f);
+        sensor.AddObservation(Vector3.zero);
+        sensor.AddObservation(0f);
+        sensor.AddObservation(0f);
+        sensor.AddObservation(Vector3.zero);
+
+        int rays = lidar != null ? lidar.NumRays : 36;
+        for (int i = 0; i < rays; i++)
+        {
+            sensor.AddObservation(1f);
+        }
+
+        sensor.AddObservation(1f);
+    }
+
+    private int ResolveEpisodeStepLimit()
+    {
+        if (episodeStepLimit > 0)
+        {
+            return episodeStepLimit;
+        }
+
+        return GetRecommendedEpisodeStepLimit();
+    }
+
+    private int GetRecommendedEpisodeStepLimit()
+    {
+        if (cachedRecommendedStepLimit > 0)
+        {
+            return cachedRecommendedStepLimit;
+        }
+
+        if (checkpoints == null || checkpoints.Length < 2)
+        {
+            return 10000;
+        }
+
+        float routeLength = GetCheckpointPathLength(IsLoopRoute());
+        if (routeLength <= 0f)
+        {
+            return 10000;
+        }
+
+        float safetyFactor = Mathf.Max(episodeStepLimitSafetyFactor, 1f);
+        float maxStepDistance =
+            Mathf.Max(moveSpeed, 0.01f) * Mathf.Max(Time.fixedDeltaTime, 0.0001f);
+        float idealStepCount = routeLength / maxStepDistance;
+        cachedRecommendedStepLimit = Mathf.Max(1, Mathf.CeilToInt(idealStepCount * safetyFactor));
+
+        if (logEpisodeEndReasons)
+        {
+            Debug.Log(
+                $"[CarAgent] Auto maxStep: routeLength={routeLength:F1}m, speed={moveSpeed}, dt={Time.fixedDeltaTime}, safety={safetyFactor:F1}x, stepLimit={cachedRecommendedStepLimit}");
+        }
+
+        return cachedRecommendedStepLimit;
+    }
+
+    private float GetCheckpointPathLength(bool isLoopRoute)
+    {
+        if (checkpoints == null || checkpoints.Length < 2)
+        {
+            return 0f;
+        }
+
+        float totalLength = 0f;
+        for (int i = 1; i < checkpoints.Length; i++)
+        {
+            if (checkpoints[i - 1] == null || checkpoints[i] == null)
+            {
+                continue;
+            }
+
+            totalLength += Vector3.Distance(checkpoints[i - 1].position, checkpoints[i].position);
+        }
+
+        if (isLoopRoute &&
+            checkpoints[0] != null &&
+            checkpoints[checkpoints.Length - 1] != null)
+        {
+            totalLength += Vector3.Distance(
+                checkpoints[checkpoints.Length - 1].position,
+                checkpoints[0].position);
+        }
+
+        return totalLength;
+    }
+
+
+    private void RecordEpisodeStats()
+    {
+        if (episodeStatsRecorded)
+        {
+            return;
+        }
+
+        episodeStatsRecorded = true;
+
+        var stats = Academy.Instance.StatsRecorder;
+
+        float meanLateralDeviation =
+            metricStepCount > 0 ? lateralDeviationSum / metricStepCount : 0f;
+        float laneDepartureRate =
+            metricStepCount > 0 ? (float)laneDepartureStepCount / metricStepCount : 0f;
+        float meanSpeed = metricStepCount > 0 ? speedSum / metricStepCount : 0f;
+        float episodeLengthSeconds = episodeStepCount * Time.fixedDeltaTime;
+
+        stats.Add("Eval/Episode Steps", episodeStepCount);
+        stats.Add("Eval/Episode Length Seconds", episodeLengthSeconds);
+
+        if (episodeSuccess)
+        {
+            stats.Add("Eval/Success Episode Steps", episodeStepCount);
+        }
+
+        stats.Add("Eval/Active Episode Step Limit", activeEpisodeStepLimit);
+        stats.Add("Eval/Success Rate", episodeSuccess ? 1f : 0f);
+        stats.Add("Eval/Collision Rate", episodeCollision ? 1f : 0f);
+        stats.Add("Eval/Timeout Rate", episodeTimedOut ? 1f : 0f);
+        stats.Add("Eval/Final Episode Reward", GetCumulativeReward());
+        stats.Add("Eval/Mean Lateral Deviation", meanLateralDeviation);
+        stats.Add("Eval/Max Lateral Deviation", maxLateralDeviation);
+        stats.Add("Eval/Lane Departure Rate", laneDepartureRate);
+        stats.Add("Eval/Mean Speed", meanSpeed);
+        stats.Add("Eval/Obstacles Passed", passedObstacles.Count);
+        stats.Add("Eval/Completed Checkpoints", completedCheckpointCount);
+    }
+
+    private void LogEpisodeEnd(string reason, string details = "")
+    {
+        if (!logEpisodeEndReasons)
+        {
+            return;
+        }
+
+        int checkpointCount = checkpoints != null ? checkpoints.Length : 0;
+        string suffix = string.IsNullOrWhiteSpace(details) ? string.Empty : $", {details}";
+        Debug.Log(
+            $"[CarAgent] EndEpisode id={gameObject.GetInstanceID()}, path={GetHierarchyPath(transform)}, reason={reason}, step={episodeStepCount}, checkpointIndex={currentCheckpointIndex}, checkpointCount={checkpointCount}, completedCheckpoints={completedCheckpointCount}, pos={transform.position}, grounded={IsGrounded()}{suffix}");
+    }
+
+    private static string GetHierarchyPath(Transform current)
+    {
+        if (current == null)
+        {
+            return "null";
+        }
+
+        List<string> pathParts = new List<string>();
+        while (current != null)
+        {
+            pathParts.Add(current.name);
+            current = current.parent;
+        }
+
+        pathParts.Reverse();
+        return string.Join("/", pathParts);
+    }
+
+    private void UpdateEpisodeMetrics(float lateralOffset)
+    {
+        lateralDeviationSum += lateralOffset;
+        maxLateralDeviation = Mathf.Max(maxLateralDeviation, lateralOffset);
+
+        if (lateralOffset > laneWidth * 0.5f)
+        {
+            laneDepartureStepCount++;
+        }
+
+        speedSum += rb.linearVelocity.magnitude;
+        metricStepCount++;
+    }
+
+
+
+    private void OnDrawGizmos()
+    {
+        if (!drawDebug || !Application.isPlaying)
+        {
+            return;
+        }
+
+        DrawCheckpointGuidanceGizmos();
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (!drawDebug)
+        {
+            return;
+        }
+
+        if (!Application.isPlaying)
+        {
+            DrawCheckpointGuidanceGizmos();
+        }
+
+        DrawObstacleTrackRadiusGizmo();
+    }
+
+    private void DrawCheckpointGuidanceGizmos()
+    {
+        if ((checkpoints == null || checkpoints.Length == 0) && checkpointParent != null)
+        {
+            LoadCheckpoints();
+        }
+
+        Transform targetCheckpoint = GetCurrentCheckpoint();
+        if (targetCheckpoint == null)
+        {
+            return;
+        }
+
+        Vector3 lineOffset = Vector3.up * DebugCheckpointDirectionYOffset;
+        Vector3 lineStart = transform.position + lineOffset;
+        Vector3 lineEnd = targetCheckpoint.position + lineOffset;
+        Vector3 checkpointDirection = lineEnd - lineStart;
+
+        if (checkpointDirection.sqrMagnitude < 0.0001f)
+        {
+            checkpointDirection = targetCheckpoint.forward.sqrMagnitude > 0.0001f
+                ? targetCheckpoint.forward
+                : transform.forward;
+        }
+
+        checkpointDirection.Normalize();
+
+        Gizmos.color = DebugCheckpointDirectionColor;
+        Gizmos.DrawLine(lineStart, lineEnd);
+        Gizmos.DrawRay(
+            targetCheckpoint.position + lineOffset,
+            targetCheckpoint.forward * DebugCheckpointForwardLength);
+        DrawCheckpointArrowHead(lineEnd, checkpointDirection);
+
+        Gizmos.color = DebugCheckpointColor;
+        Gizmos.DrawSphere(targetCheckpoint.position, DebugCheckpointSphereRadius);
+
+        Gizmos.color = DebugCheckpointReachColor;
+        Gizmos.DrawWireSphere(targetCheckpoint.position, checkpointReachDistance);
+    }
+
+    private void DrawObstacleTrackRadiusGizmo()
+    {
+        Gizmos.color = DebugObstacleTrackColor;
+        Gizmos.DrawWireSphere(transform.position, obstacleTrackRadius);
+    }
+
+    private void DrawCheckpointArrowHead(Vector3 arrowTip, Vector3 direction)
+    {
+        Vector3 reverseDirection = -direction.normalized;
+        Vector3 rightWing =
+            Quaternion.AngleAxis(DebugCheckpointArrowAngle, Vector3.up) * reverseDirection;
+        Vector3 leftWing =
+            Quaternion.AngleAxis(-DebugCheckpointArrowAngle, Vector3.up) * reverseDirection;
+
+        Gizmos.DrawLine(arrowTip, arrowTip + rightWing * DebugCheckpointArrowLength);
+        Gizmos.DrawLine(arrowTip, arrowTip + leftWing * DebugCheckpointArrowLength);
+    }
+}
+
+\end{lstlisting}
+
+\end{document}
