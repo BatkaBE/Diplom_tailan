@@ -57,7 +57,7 @@
 \usepackage{array}
 \usepackage{multirow}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 \definecolor{lightgray}{HTML}{F2F2F2}
 \definecolor{codegreen}{rgb}{0,0.6,0}
 \definecolor{codegray}{rgb}{0.5,0.5,0.5}
@@ -124,7 +124,7 @@
 % Хэвлэгдсэн газар
 \cityName{Улаанбаатар}
 % Хэвлэгдсэн огноо
-\gradyear{2026 оны 4 дугаар сар}
+\gradyear{2026 оны 5 дугаар сар}
 
 
 %----------------------------------------------------------------------------------------
@@ -139,6 +139,10 @@
 %   Дипломын үндсэн хэсэг эндээс эхэлнэ
 %----------------------------------------------------------------------------------------
 %\addcontentsline{toc}{part}{БҮЛГҮҮД}
+
+% Activate running headers for main body chapters
+\pagestyle{mainbody}
+
 % Шинэ бүлэг
 %\chapter{Оршил}
 %\subfile{or}
@@ -188,6 +192,10 @@
 
 \singlespace
 \addcontentsline{toc}{part}{НОМ ЗҮЙ}
+
+% Disable running headers for bibliography
+\@mainchaptersfalse
+\pagestyle{plain}
 
 \bibliographystyle{unsrt}
 \bibliography{references}

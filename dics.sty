@@ -263,8 +263,40 @@
 %
 \newcommand{\cftlabel}{Бүлгүүд}
 %
-% Get rid of the header underline.
-\renewcommand{\headrulewidth}{0pt}
+% =========================================================================
+% Running headers: section name (left) + chapter name (right)
+% Matches the reference PDF (huuhdiin_tailan.pdf) header format.
+% =========================================================================
+\newif\if@mainchapters \@mainchapterstrue   % flag: headers only for main chapters
+%
+% Header rule
+\renewcommand{\headrulewidth}{0.4pt}
+%
+% --- chapter mark: stores chapter info into \leftmark ----------
+\renewcommand{\chaptermark}[1]{%
+  \markboth{\chaptername\ \thechapter. #1}{}%
+}
+% --- section mark: stores section info into \rightmark ----------
+\renewcommand{\sectionmark}[1]{%
+  \markright{\thesection. #1}%
+}
+%
+% fancyhdr page style for the main body
+% MakeUppercase is applied at display time (works with Cyrillic in XeLaTeX)
+\fancypagestyle{mainbody}{%
+  \fancyhf{}%
+  \fancyhead[L]{\if@mainchapters\small\MakeUppercase{\rightmark}\fi}%
+  \fancyhead[R]{\if@mainchapters\small\MakeUppercase{\leftmark}\fi}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{\if@mainchapters 0.4pt\else 0pt\fi}%
+}
+%
+% plain style (used on chapter-start pages): no header, page number at bottom
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
 %
 % Get the header on subsequent pages right.
 \renewcommand{\@cfttocstart}{ 
@@ -392,7 +424,9 @@
    \gdef\@chapapp{\appendixname}%
    \gdef\thechapter{\@Alph\c@chapter}
    
-   % I added this line.
+   % Disable running headers for appendix & bibliography
+   \@mainchaptersfalse
+   \pagestyle{plain}
 
    \singlespace}
    
@@ -438,4 +472,4 @@
 \renewcommand{\footnote}[1]{\oldfn{#1}\doublespace}
 
 \def\figurename{Зураг}
-\def\chaptername{\uppercase{Бүлэг}}
+\def\chaptername{Бүлэг}

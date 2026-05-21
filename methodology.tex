@@ -2,7 +2,7 @@
 автомашиныг муруй зам дээр эгнээгээ барих, урд гарч ирсэн саадыг мөргөлгүй тойрон
 гарах, улмаар үндсэн эгнээндээ эргэн орох чадварт сургах зорилготой. Энэ зорилгыг
 хэрэгжүүлэхийн тулд симуляцийн орчин, сплайн-д суурилсан замын геометр, чиглүүлэх
-цэгийн систем, саад илрүүлэх логик, smooth lane transition, PPO сургалтын алгоритм
+цэгийн систем, саад илрүүлэх логик, зөөлөн эгнээ шилжилт, PPO сургалтын алгоритм
 гэсэн харилцан уялдаатай аргуудыг ашиглав.
 
 Энэ хэсэгт системийн ерөнхий бүтэц, орчны зохион байгуулалт, агентын төлөв--үйлдэл--шагналын
@@ -20,57 +20,123 @@
 	\item Агентын ажиглалт, үйлдэл, шагналын системийг тодорхойлох,
 	\item PPO алгоритмаар бодлогын сүлжээг сургах,
 	\item Эгнээ барилт, саад тойролт, return-to-lane зан төлөвийг туршин үнэлэх,
-	\item Туршилтын үр дүнд үндэслэн reward shaping, detection logic, lane guidance-ийг сайжруулах.
+	\item Туршилтын үр дүнд үндэслэн шагналын зохион байгуулалт, илрүүлэх логик, эгнээний чиглүүлэгийг сайжруулах.
 \end{enumerate}
 
 Энэхүү арга зүйн онцлог нь бүхэл системийг нэг дор хамгийн төвөгтэй хувилбараар сургахын
 оронд эгнээ барих, саад тойрох, буцаж эгнээндээ орох зан төлөвийг шаталсан байдлаар
 сайжруулсанд оршино.
 
-\section{Системийн архитектур}
 
-Систем нь дараах үндсэн бүрэлдэхүүн хэсгүүдээс тогтоно.
+\subsection{Хэрэгсэл, технологийн шаардлага}
 
-\begin{itemize}
-	\item \textbf{Симуляцийн орчин} -- зам, эгнээ, саад, wall, физикийн хөдөлгүүр бүхий туршилтын орчин,
-	\item \textbf{Геометрийн давхарга} -- гол сплайн, баруун эгнээний path, зүүн эгнээний path,
-	\item \textbf{Агент} -- автомашины объект дээр суурилсан удирдлагын нэгж,
-	\item \textbf{Ажиглалтын модуль} -- хурд, чиглэл, чиглүүлэх цэг, саадын мэдээлэл, lane blending төлөв,
-	\item \textbf{Удирдлагын модуль} -- урагшлах ба эргэх тасралтгүй үйлдэл,
-	\item \textbf{Шагналын систем} -- зам дагах, эгнээндээ ойр байх, саадыг тойрох, мөргөлтөөс зайлсхийхийг үнэлэх хэсэг,
-	\item \textbf{Сургалтын модуль} -- PPO алгоритм дээр суурилсан бодлогын шинэчлэлтийн хэсэг.
-\end{itemize}
+Системийг хэрэгжүүлэхэд дараах техник, хэрэгслүүд шаардлагатай.
 
-Системийн ажиллагааны логикийг Зураг~\ref{fig:rl_cycle}-д үзүүлэв.
+\begin{table}[H]
+	\centering
+	\caption{Системд ашиглагдсан хэрэгсэл болон технологи}
+	\label{tab:tools_req}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.5cm}X}
+		\toprule
+		\textbf{Хэрэгсэл} & \textbf{Зориулалт} \\
+		\midrule
+		Unity Engine & Симуляцийн орчин, физик, рендер, агентын объект~\cite{juliani2020unity}. \\
+		Unity ML-Agents Toolkit & Агент--орчин харилцан үйлчлэлийн API, PPO/SAC сургалтын дамжуулагч~\cite{unitymlagents}. \\
+		Python (PyTorch backend) & ML-Agents-ийн trainer хэсэг, neural network сургалт. \\
+		C\# скрипт & Агентын logic, observation, reward, synthetic LiDAR хэрэгжүүлэлт. \\
+		TensorBoard & Сургалтын явцыг визуалчлан хянах. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+
+
+
+\section{UML загварчлал}
+
+Сургалтын мөчлөгийн дарааллыг тодорхой болгох зорилгоор UML-ийн sequence болон component
+диаграмуудыг боловсруулсан.
+
+\subsection{Sequence диаграм}
+
+Нэг episode-ийн доторхи сургалтын алхмын дарааллыг Зураг~\ref{fig:uml_sequence}-д
+үзүүлэв. Юнити Update-ийн мөчлөгөөс эхлэн ажиглалт цуглуулах, бодлогоос үйлдэл
+авах, орчинд хэрэглэх, шагнал тооцоолох гэсэн бүх алхамуудыг харуулна.
 
 \begin{figure}[H]
 	\centering
 	\begin{tikzpicture}[
-		node distance=14mm and 12mm,
-		box/.style={draw, rounded corners, align=center, minimum width=3.2cm, minimum height=1.0cm},
-		arrow/.style={-{Latex[length=3mm]}, thick}
+		node distance=10mm,
+		actor/.style={draw, fill=gray!10, minimum width=2.4cm, minimum height=0.7cm, align=center, font=\footnotesize},
+		life/.style={dashed, gray},
+		msg/.style={-{Latex[length=2.5mm]}, font=\scriptsize}
 		]
-		\node[box] (state) {Төлөв / Ажиглалт\\$o_t$};
-		\node[box, right=of state] (policy) {Бодлого\\$\pi_\theta(a_t|o_t)$};
-		\node[box, right=of policy] (action) {Үйлдэл\\$a_t=[a_{forward},a_{turn}]$};
-		\node[box, below=of policy] (env) {Орчин};
-		\node[box, left=of env] (reward) {Шагнал\\$R_t$};
+		\node[actor] (env) {Environment};
+		\node[actor, right=14mm of env] (agent) {CarAgent};
+		\node[actor, right=14mm of agent] (policy) {Policy ($\pi_\theta$)};
+		\node[actor, right=14mm of policy] (reward) {RewardCalc};
 
-		\draw[arrow] (state) -- (policy);
-		\draw[arrow] (policy) -- (action);
-		\draw[arrow] (action) |- (env);
-		\draw[arrow] (env.west) -- (reward.east);
-		\draw[arrow] (env.north) -- (state.south);
-		\draw[arrow] (reward.north) -- (policy.south);
+		\foreach \n in {env, agent, policy, reward} {
+			\draw[life] (\n.south) -- ++(0,-5.6);
+		}
+		\coordinate (s1) at ($(env.south)+(0,-0.5)$);
+		\coordinate (s1a) at ($(agent.south)+(0,-0.5)$);
+		\draw[msg] (s1) -- (s1a) node[midway,above]{state $s_t$};
+
+		\coordinate (s2) at ($(agent.south)+(0,-1.2)$);
+		\coordinate (s2a) at ($(policy.south)+(0,-1.2)$);
+		\draw[msg] (s2) -- (s2a) node[midway,above]{$s_t$};
+
+		\coordinate (s3) at ($(policy.south)+(0,-1.9)$);
+		\coordinate (s3a) at ($(agent.south)+(0,-1.9)$);
+		\draw[msg] (s3) -- (s3a) node[midway,above]{action $a_t$};
+
+		\coordinate (s4) at ($(agent.south)+(0,-2.6)$);
+		\coordinate (s4a) at ($(env.south)+(0,-2.6)$);
+		\draw[msg] (s4) -- (s4a) node[midway,above]{apply $a_t$};
+
+		\coordinate (s5) at ($(env.south)+(0,-3.4)$);
+		\coordinate (s5a) at ($(reward.south)+(0,-3.4)$);
+		\draw[msg] (s5) -- (s5a) node[midway,above]{$s_{t+1}$};
+
+		\coordinate (s6) at ($(reward.south)+(0,-4.1)$);
+		\coordinate (s6a) at ($(agent.south)+(0,-4.1)$);
+		\draw[msg] (s6) -- (s6a) node[midway,above]{$r_{t+1}$};
+
+		\coordinate (s7) at ($(agent.south)+(0,-4.9)$);
+		\coordinate (s7a) at ($(policy.south)+(0,-4.9)$);
+		\draw[msg] (s7) -- (s7a) node[midway,above]{store $(s,a,r,s')$};
 	\end{tikzpicture}
-	\caption{Агентын төлөв--үйлдэл--шагналын харилцан хамаарал}
-	\label{fig:rl_cycle}
+	\caption{Нэг сургалтын алхмын sequence диаграм}
+	\label{fig:uml_sequence}
 \end{figure}
 
-Зурагт үзүүлснээр агент нь орчноос төлөв буюу ажиглалтын мэдээлэл авч, түүнд үндэслэн
-бодлогоор дамжуулан үйлдэл сонгож, орчинд нөлөөлнө. Орчин тухайн үйлдэлд хариу болгон
-шинэ төлөв болон шагнал үүсгэх бөгөөд энэ мөчлөг олон давталтаар үргэлжилснээр агент
-оновчтой зан төлөвт суралцана.
+\subsection{Component диаграм}
+
+Юнити симуляц, ML-Agents toolkit болон Python trainer-ийн хоорондын ажиллагааны
+хамаарлыг Зураг~\ref{fig:uml_component}-д харуулсан.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		comp/.style={draw, rounded corners=3pt, fill=gray!7, align=center, font=\footnotesize, minimum width=3.3cm, minimum height=1cm},
+		arrow/.style={-{Latex[length=2.5mm]}, thick},
+		node distance=8mm and 14mm
+		]
+		\node[comp] (unity) {Unity Engine\\ (физик, рендер)};
+		\node[comp, right=of unity] (mla) {ML-Agents\\ Communicator (gRPC)};
+		\node[comp, right=of mla] (py) {Python Trainer\\ (PPO/SAC, PyTorch)};
+		\node[comp, below=of unity] (sim) {Simulation Scene\\ (Road, Obstacles, CarAgent)};
+		\node[comp, below=of py] (tb) {TensorBoard\\ (бүртгэл, хяналт)};
+
+		\draw[arrow] (sim.north) -- (unity.south);
+		\draw[arrow] (unity) -- (mla) node[midway,above,font=\scriptsize]{obs/action};
+		\draw[arrow] (mla) -- (py) node[midway,above,font=\scriptsize]{tensors};
+		\draw[arrow] (py.south) -- (tb.north) node[midway,right,font=\scriptsize]{logs};
+	\end{tikzpicture}
+	\caption{Системийн component-ийн харилцан холбоо}
+	\label{fig:uml_component}
+\end{figure}
 
 \section{Симуляцийн орчин байгуулах арга}
 
@@ -82,14 +148,15 @@
 	\item муруй хэлбэртэй зам,
 	\item хоёр эгнээ,
 	\item баруун эгнээнд байрлах obstacle-ууд,
-	\item замын гадна байрлах wall collider-ууд,
+	\item баруун эгнээнд байрлах саадууд,
+	\item замын гадна байрлах ханын мөргөлдүүрүүд,
 	\item физикийн хөдөлгөөнтэй автомашины агент,
-	\item center сплайн болон түүнээс үүссэн lane чиглүүлэх цэгүүд.
+	\item төв сплайн болон түүнээс үүссэн эгнээний чиглүүлэх цэгүүд.
 \end{itemize}
 
-Замын гадна талд wall collider байрлуулснаар жинхэнэ замаас гарсан тохиолдлыг
-мөргөлдөөнөөр ялгах боломж бүрдсэн. Энэ нь муруй хэсэг дээр blended target-ийн
-local байрлал өөрчлөгдөхөөс үүдэх буруу episode termination-ийг багасгахад тустай.
+Замын гадна талд ханын мөргөлдүүр байрлуулснаар жинхэнэ замаас гарсан тохиолдлыг
+мөргөлдөөнөөр ялгах боломж бүрдсэн. Энэ нь муруй хэсэг дээр хослуулсан зорилтот цэгийн
+локал байрлал өөрчлөгдөхөөс шалтгаалсан буруу эпизод дуусгалтыг багасгахад тустай.
 
 \begin{figure}[H]
 	\centering
@@ -147,7 +214,7 @@ sample point бүр дээр tangent-ийг ашиглан баруун боло
 хэлбэртэй байна.
 
 Ийм байдлаар right ба left lane чиглүүлэх цэгүүдийг нэг ижил уртлалын sample index дээр
-үүсгэсэн нь smooth lane transition хийхэд чухал нөхцөл болсон.
+үүсгэсэн нь зөөлөн эгнээ шилжилт хийхэд чухал нөхцөл болсон.
 
 \begin{figure}[H]
 	\centering
@@ -167,7 +234,7 @@ sample point бүр дээр tangent-ийг ашиглан баруун боло
 		Жигд spacing & Чиглүүлэх цэгүүдийн хоорондын зай тогтмол болж, траектор тогтвортой болно \\
 		Зөв чиглэл & Tangent ашигласнаар цэг бүр замын зөв чиглэл рүү харна \\
 		Муруй дээрх тогтвортой байдал & Огцом булан, сийрэг цэгээс шалтгаалсан огцом steering багасна \\
-		Smooth lane transition & Баруун ба зүүн эгнээний ижил индексийн цэгүүдийг хольж ашиглах боломжтой болно \\
+		Зөөлөн эгнээ шилжилт & Баруун ба зүүн эгнээний ижил индексийн цэгүүдийг хольж ашиглах боломжтой болно \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -186,7 +253,7 @@ sample point бүр дээр tangent-ийг ашиглан баруун боло
 		\textbf{№} & \textbf{Ажиглалт} & \textbf{Тайлбар} \\
 		\midrule
 		1 & Нормчлогдсон хурд & Автомашины тухайн агшны хурд \\
-		2 & Target чиглүүлэх цэг хүртэлх чиглэл & Дараагийн blended target point руу чиглэсэн вектор \\
+		2 & Зорилтот чиглүүлэх цэг хүртэлх чиглэл & Дараагийн хослуулсан зорилтот цэг рүү чиглэсэн вектор \\
 		3 & Target чиглүүлэх цэг хүртэлх зай & Ирэх guidance цэг хүртэлх ойролцоо зай \\
 		4 & Локал чиглэл & Машины local координат дахь target чиглэл \\
 		5 & Чиглүүлэх цэгийн local x байрлал & Lane center-ээс хажуугийн хазайлтыг илэрхийлнэ \\
@@ -211,7 +278,7 @@ sample point бүр дээр tangent-ийг ашиглан баруун боло
 	\item $\delta_t$ -- локал хазайлтын мэдээлэл,
 	\item $h_t$ -- heading alignment,
 	\item $l_t$ -- lane blend төлөв,
-	\item $o^{obs}_t$ -- obstacle detection flag.
+	\item $o^{obs}_t$ -- саад илэрсэн эсэхийн тэмдэг.
 \end{itemize}
 
 \section{Агентын үйлдлийн загвар}
@@ -249,7 +316,7 @@ Blended target point-ийг:
 	P_{target} = (1-\alpha)P_{right} + \alpha P_{left}
 \end{equation}
 
-гэж тодорхойлно. Харин blended target чиглэлийг:
+гэж тодорхойлно. Харин хослуулсан зорилтот чиглэлийг:
 
 \begin{equation}
 	F_{target} = \mathrm{normalize}\big((1-\alpha)F_{right} + \alpha F_{left}\big)
@@ -258,7 +325,7 @@ Blended target point-ийг:
 хэлбэрээр авна.
 
 Lane blend хувьсагчийг obstacle илэрсэн үед 0-ээс 1 рүү, obstacle бүрэн өнгөрсний
-дараа 1-ээс 0 рүү аажмаар шилжүүлснээр lane change огцом бус, жигд болж,
+дараа 1-ээс 0 рүү аажмаар шилжүүлснээр эгнээ солилт огцом бус, жигд болж,
 саад тойролтын траектор тогтвортой болсон.
 
 \section{Look-ahead чиглүүлэх цэг ашиглах нь}
@@ -312,8 +379,11 @@ $[0, 1]$ хүрээнд нормчилсон. Ийнхүү 36 урттай то�
 
 \section{Шагналын систем}
 
-Шагналын систем нь агент ямар зан төлөв сурахыг тодорхойлдог. Энэ судалгаанд дараах
-бүтэцтэй шагналын систем ашигласан.
+Шагналын систем нь агент ямар зан төлөв сурахыг тодорхойлдог. Reward shaping
+аргад тулгуурласан олон бүрэлдэхүүнт шагналын систем нь агентад ``юуг сурах''
+гэдгийг чиглүүлэн өгснөөр сургалтын хурд, тогтвортой байдалд эерэг
+нөлөөтэй~\cite{ng1999reward}. Энэ судалгаанд дараах бүтэцтэй шагналын систем
+ашигласан.
 
 \begin{equation}
 	R_t = w_pR_{progress} + w_hR_{heading} + w_cR_{center} + R_{step} + R_{avoid} + R_{terminal}
@@ -325,7 +395,7 @@ $[0, 1]$ хүрээнд нормчилсон. Ийнхүү 36 урттай то�
 	\item $R_{heading}$ -- target чиглэлтэй тохирсны шагнал,
 	\item $R_{center}$ -- эгнээний төвөөс хэт холдоогүй байдлын шагнал,
 	\item $R_{step}$ -- алхам тутмын penalty,
-	\item $R_{avoid}$ -- obstacle avoidance shaping,
+	\item $R_{avoid}$ -- саад зайлсхийх шагналын зохицуулалт,
 	\item $R_{terminal}$ -- collision болон lap completion зэрэг төгсгөлийн шагнал.
 \end{itemize}
 
@@ -351,8 +421,8 @@ $[0, 1]$ хүрээнд нормчилсон. Ийнхүү 36 урттай то�
 \end{table}
 
 Эгнээнээс хазайлтыг шууд episode termination болгоогүй. Учир нь муруй хэсэг дээр
-blended target-ийн local байрлал өөрчлөгдөхөөс шалтгаалан буруу lane-exit trigger
-үүсэж байсан. Иймээс lane deviation-д soft penalty өгч, жинхэнэ episode end-ийг
+хослуулсан зорилтот цэгийн локал байрлал өөрчлөгдөхөөс шалтгаалан буруу эгнээ алдалтын
+дохио үүсэж байсан. Иймээс эгнээний хазайлтад зөөлөн торгууль өгч, жинхэнэ эпизод дуусгалтыг
 саад болон wall collision, off-ground, эсвэл lap completion нөхцөлд үлдээсэн.
 
 \section{Episode дуусгах нөхцөл}
@@ -383,29 +453,29 @@ Loop хэлбэрийн зам дээр бүтэн нэг тойргийг ам�
 
 \begin{enumerate}
 	\item \textbf{Lane keeping only} -- саадгүй, зөвхөн баруун эгнээ дагах,
-	\item \textbf{Single obstacle} -- баруун эгнээнд нэг саад байрлуулж саад тойрох behavior сургах,
-	\item \textbf{Smooth lane transition} -- laneBlend ашиглан зүүн эгнээ рүү жигд шилжих,
-	\item \textbf{Long/angled obstacle} -- урт болон налуу саадтай нөхцөлд турших,
-	\item \textbf{Full loop evaluation} -- бүтэн зам дээр lap completion болон return-to-lane behavior үнэлэх.
+	\item \textbf{Ганц саад} -- баруун эгнээнд нэг саад байрлуулж саад тойрох зан төлөв сургах,
+	\item \textbf{Зөөлөн эгнээ шилжилт} -- хослуулалт ашиглан зүүн эгнээ рүү жигд шилжих,
+	\item \textbf{Урт/налуу саад} -- урт болон налуу саадтай нөхцөлд турших,
+	\item \textbf{Бүтэн тойрог үнэлгээ} -- бүтэн зам дээр замын туулалт болон эгнээндээ буцах зан төлөв үнэлэх.
 \end{enumerate}
 
 Энэхүү шатлал нь curriculum-like сургалтын санаатай нийцэж байгаа бөгөөд агентын зан
-төлөвийг алхам алхмаар тогтворжуулахад чиглэсэн.
+төлөвийг алхам алхмаар тогтворжуулахад чиглэсэн~\cite{bengio2009curriculum}.
 
 \section{Бүлгийн дүгнэлт}
 
 Энэхүү ажлын арга зүй нь симуляцийн орчин, сплайн-д суурилсан замын геометр, эгнээний
-чиглүүлэх цэгүүд, look-ahead guidance, smooth lane blending, SphereCast саад илрүүлэх,
-reward shaping, PPO сургалтын алгоритм гэсэн харилцан уялдаатай бүрэлдэхүүнүүд дээр
+чиглүүлэх цэгүүд, урагш харах чиглүүлэг, зөөлөн эгнээ хослуулалт, SphereCast саад илрүүлэх,
+шагналын зохион байгуулалт, PPO сургалтын алгоритм гэсэн харилцан уялдаатай бүрэлдэхүүнүүд дээр
 тулгуурласан болно.
 
 Арга зүйн хувьд энэхүү ажлын онцлог нь:
 \begin{itemize}
 	\item муруй зам дээр эгнээ барилт болон саад тойролтыг хослуулан авч үзсэн,
 	\item гол сплайн-ээс баруун болон зүүн эгнээний чиглүүлэх цэгүүдийг автоматаар үүсгэсэн,
-	\item hard lane switch биш smooth lane transition ашигласан,
-	\item эгнээний хазайлтыг шууд episode end биш, soft penalty хэлбэрээр үнэлсэн,
-	\item obstacle detection-д ray-аас илүү найдвартай SphereCast ба clearance logic ашигласан,
+	\item огцом эгнээ солилт биш зөөлөн эгнээ шилжилт ашигласан,
+	\item эгнээний хазайлтыг шууд эпизод дуусгавар биш, зөөлөн торгуулийн хэлбэрээр үнэлсэн,
+	\item саад илрүүлэлтэд шулуун туяанаас илүү найдвартай SphereCast ба зайн шалгалт ашигласан,
 	\item PPO алгоритмыг симуляцийн орчинтой уялдуулан практик түвшинд хэрэгжүүлсэн
 \end{itemize}
 гэдгээрээ онцлог юм.

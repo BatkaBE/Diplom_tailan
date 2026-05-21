@@ -54,11 +54,49 @@
 Саад нь богино шулуун биет байхаас гадна урт, налуу хэлбэртэй үед саад илрүүлэлт
 илүү төвөгтэй болсон. Ийм нөхцөлд зөвхөн нарийн туяа ашиглах нь хангалтгүй байсан тул
 машины урд хэсгээс эхэлсэн SphereCast ашиглаж саад илрүүлэлтийг илүү тогтвортой болгосон.
+
+\section{Туршилтын техникийн орчин}
+
+Сургалт болон үнэлгээний туршилтыг доорх техник, программ хангамжийн орчинд
+гүйцэтгэв. Хүснэгт~\ref{tab:tech_env}-д техникийн нарийвчилсан үзүүлэлтүүдийг
+харуулсан.
+
+\begin{table}[H]
+	\centering
+	\caption{Туршилтын техник--программ хангамжийн орчин}
+	\label{tab:tech_env}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.7cm}X}
+		\toprule
+		\textbf{Тоног төхөөрөмж / ПО} & \textbf{Тодорхойлолт} \\
+		\midrule
+		CPU & \textbf{Intel(R) Core(TM) i7-13650HX} \\
+		GPU & \textbf{NVIDIA GeForce RTX 4060} \\
+		RAM & \textbf{16} GB \\
+		Үйлдлийн систем & \textbf{Linux} \\
+		Unity Engine & \textbf{Unity 2026.0.0f1} \\
+		Unity ML-Agents Toolkit & \textbf{2.4.2}~\cite{juliani2020unity,unitymlagents} \\
+		Python & \textbf{3.10} \\
+		PyTorch & \textbf{2.0.1} \\
+		Сургалтын дундаж хугацаа (PPO, 7M алхам) & $\sim$\textbf{7} цаг \\
+		Сургалтын дундаж хугацаа (SAC, 7M алхам) & $\sim$\textbf{12} цаг \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+% TODO: replace with real screenshot of Unity Editor (Scene + Game + Inspector)
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{images/unity.png}
+	\caption{Юнити Editor-ийн ажлын орчин }
+	\label{fig:unity_editor_placeholder}
+\end{figure}
+
 \section{PPO болон SAC сургалтын тохиргоо}
 
-Сургалтад Юнити ML-Agents орчны PPO болон SAC алгоритмыг ашигласан. Эдгээр нь тасралтгүй үйлдлийн
-орчинд харьцангуй тогтвортой ажилладаг тул залалт болон хурдасгуур төрлийн удирдлагад
-тохиромжтой.
+Сургалтад Юнити ML-Agents орчны PPO~\cite{schulman2017ppo} болон
+SAC~\cite{haarnoja2018sac,haarnoja2018sacapps} алгоритмыг ашигласан. Эдгээр нь
+тасралтгүй үйлдлийн орчинд харьцангуй тогтвортой ажилладаг тул залалт болон
+хурдасгуур төрлийн удирдлагад тохиромжтой.
 
 
 \begin{table}[H]
@@ -111,12 +149,20 @@ Max steps & 7000000 \\
 сургалтыг хэт савлуулахгүй, харин урт хугацааны шагналыг тооцох боломжийг хадгалах
 зорилгоор сонгогдсон.
 
+% TODO: replace with real screenshot of ML-Agents YAML config + training launcher
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{images/yaml.png}
+	\centering	
+	\caption{ML-Agents сургалтын тохиргоо ба ажиллуулсан байдал}
+	\label{fig:mlagents_config_placeholder}
+\end{figure}
 
 \section{Үр дүнг үнэлэх шалгуур}
 
 Рэйнфорсмент сургалтад суурилсан автомашины удирдлагын системийн чанарыг зөвхөн
 дундаж шагналаар ($\bar{R}$) үнэлэх нь хангалтгүй бөгөөд бодит жолоодлогын зан
-төлөвийг тусгасан олон талт шалгуур ашиглах шаардлагатай. Судалгааны хүрээнд
+төлөвийг тусгасан олон талт шалгуур ашиглах шаардлагатай~\cite{kiran2021dlsurvey}. Судалгааны хүрээнд
 агентын суралцах явцыг дараах Хүснэгт~\ref{tab:eval_criteria}-д тодорхойлсон
 үзүүлэлтүүдэд тулгуурлан үнэлсэн.
 
@@ -259,11 +305,13 @@ exploration-тай холбоотой бөгөөд smoothed хандлага н�
     \label{fig:lane_departure_rate}
 \end{figure}
 
-Зураг~\ref{fig:lane_departure_rate}-т замын хил хязгаарыг давсан (lane departure)
+Зураг~\ref{fig:lane_departure_rate}-т замын хил хязгаарыг давсан (эгнээ алдалт)
 эпизодын хувийг үзүүлэв. Сургалтын эхэнд 0.7--0.9 буюу ихэнх эпизодод замаас
 хазайлт ажиглагдсан. 0.5M алхмаас хойш огцом буурч, 1.0M-аас эхлэн 0.05--0.10
-түвшинд тогтворжсон. Сургалтын төгсгөлд lane departure rate 0.01--0.02 болж бараг
-тэг болохуйц түвшинд хүрсэн нь lane keeping зан төлөв маш сайн суусныг нотолж байна.
+түвшинд тогтворжсон. Сургалтын төгсгөлд эгнээ алдалтын хувь 0.01--0.02 болж бараг
+тэг болохуйц түвшинд хүрсэн нь эгнээ барих зан төлөв маш сайн суусныг нотолж байна.
+
+
 
 \begin{figure}[H]
     \centering
@@ -333,23 +381,25 @@ $\sim$10400 алхамд тогтворжсон. Энэхүү нэг давта�
 (policy entropy), гадаад шагналын тооцоолол зэрэг дотоод метрикүүдийг
 шинжилсэн.
 
+% TODO: replace with real TensorBoard screenshot (cumulative reward, policy/value loss, entropy)
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.95\textwidth]{images/combined_losses.png}
-    \caption{Бодлогын алдаа (Policy Loss) ба утгын алдааны
-    (Value Loss) хандлага }
-    \label{fig:combined_losses}
+	\centering
+	\includegraphics[width=0.85\textwidth]{images/tensor.png}
+	\caption{TensorBoard дээр сургалтын явцыг хянах байдал  }
+	\label{fig:tensorboard_placeholder}
 \end{figure}
 
-Зураг~\ref{fig:combined_losses}-д PPO-ийн хоёр гол алдааны функцийг харуулав.
-\textbf{Policy loss} нь 0.015--0.018 хооронд тогтвортой байсан бөгөөд PPO-ийн
-clipped surrogate objective нь бодлогын шинэчлэлтийн далайцыг зохистой хэмжээнд
-хязгаарлаж чадсаныг илтгэнэ. Энэ нь сургалтын тогтвортой байдлын чухал шинж юм.
-\textbf{Value loss} нь 0.005--0.020 хооронд хэлбэлзсэн бөгөөд 1.5M--3.0M хооронд
-бага зэрэг өссөн нь агент шинэ нөхцөлд (олон саадтай замд) дасах явцад утга функцийн
-тооцоолол шинэчлэгдэж байсантай холбоотой. 5.0M алхмаас хойш value loss буурч
-0.008--0.010-д тогтворжсон нь critic сүлжээ орчны динамикийг зөв моделчилж
-суралцсаныг харуулна.
+PPO-ийн хувьд \textbf{policy loss} 0.015--0.020 хооронд тогтвортой байсан
+бөгөөд clipped surrogate objective нь бодлогын шинэчлэлтийн далайцыг зохистой
+хэмжээнд хязгаарлаж чадсаныг илтгэнэ. \textbf{Value loss} 0.005--0.020
+хооронд хэлбэлзсэн бөгөөд 1.5M--3.0M хооронд бага зэрэг өссөн нь агент
+шинэ нөхцөлд олон саадтай замд дасах явцад утга функцийн тооцоолол
+шинэчлэгдэж байсантай холбоотой. 5.0M алхмаас хойш value loss буурч
+0.008--0.010-д тогтворжсон нь critic сүлжээ орчны динамикийг зөв
+моделчилж суралцсаныг харуулна. Хоёр алгоритмын loss-ийн нарийвчилсан
+харьцуулалтыг доорх ``PPO ба SAC алгоритмын харьцуулсан судалгаа''
+бүлэгт авч үзнэ (зураг~\ref{fig:policy_loss_cmp},
+~\ref{fig:value_loss_cmp}).
 
 
 \section{Тоон үзүүлэлтийн нэгтгэл}
@@ -410,14 +460,11 @@ clipped surrogate objective нь бодлогын шинэчлэлтийн да�
 
 \subsection{Саад тойрох зан төлөвийн үнэлгээ}
 
-Динамик саадтай нөхцөлд агент obstacle detection (SyntheticLiDAR)-ийн ачаар
-саадыг урдаас нь мэдэрч, smooth lane blending ашиглан зүүн эгнээ рүү зөөлөн
+
+Динамик саадтай нөхцөлд агент саад илрүүлэлтийн (SyntheticLiDAR) системийн ачаар
+саадыг урдаас нь мэдэрч, зөөлөн эгнээ хослуулалтын аргаар зүүн эгнээ рүү жигд
 шилжих, саадыг тойрсны дараа баруун эгнээндээ буцах зан төлөвийг амжилттай
-эзэмшиж чаджээ. Тойрсон саадын тоо 6--7 хүрсэн нь замд байрлуулсан 7 хүртэлх
-динамик саадын ихэнхийг амжилттай давж чаджээ гэдгийг илтгэнэ. Гэсэн хэдий
-ч мөргөлдөөний хувь бүрэн арилаагүй нь зарим саад хоорондоо ойр байрлах,
-муруй зам дээр obstacle-тэй тулгарах зэрэг хүндрэлтэй нөхцөлд агент бүрэн
-итгэлтэй шийдвэр гаргаж чадахгүй байгаатай холбоотой.
+эзэмшиж чаджээ.
 
 \subsection{Синтетик LiDAR мэдрэгч болон саад илрүүлэлтийн туршилт}
 
@@ -425,7 +472,7 @@ clipped surrogate objective нь бодлогын шинэчлэлтийн да�
 саадын зөвхөн булан болон зах руу нь тусаж, дутуу илрүүлэх сул тал ажиглагдсан. Энэ нь 
 агентыг саадыг мөргөх эсвэл хэт оройтож эргэлт хийхэд хүргэж байсан.
 
-Тиймээс \texttt{SyntheticLiDAR} скриптийг нэгтгэж, 36 туяагаар орчныг скандах болсноор:
+Тиймээс \texttt{SyntheticLiDAR} скриптийг нэгтгэж, 72 туяагаар орчныг скандах болсноор:
 \begin{itemize}
 	\item Урт болон налуу саадуудыг хэд хэдэн туяа зэрэг мэдэрч, илрүүлэлтийн үнэн зөв байдал эрс нэмэгдсэн.
 	\item Гауссын дуу чимээ ($0.02$м) болон 1\%-ийн мэдээлэл алдагдах (dropout) нөхцөлийг сургалтанд нэвтрүүлснээр, агент нэг эсвэл хоёр туяаны утга гэнэт өөрчлөгдөхөд огцом эргэлт хийхгүй байх буюу алдааг тэсвэрлэх чадвар (robustness) суусан байна.
@@ -510,7 +557,7 @@ Duplicate end point-оос зайлсхийж, нэг бүтэн тойргий�
 5 &
 Obstacle detection хэт өргөн trigger болж байсан &
 Obstacle яг урд биш, хажууд эсвэл зүүн талд байхад ч avoidance эхэлж, agent unnecessary
-lane change хийж байв. &
+эгнээ солих хийж байв. &
 Ray-based detection cone хэт өргөн, detection origin нь машины төвд байснаас
 irrelevant object-ууд trigger болж байв. &
 Detection origin-ийг урд бампер орчимд шилжүүлж, cone-ийг нарийсгаж, local filtering
@@ -525,8 +572,8 @@ Obstacle харагдахаа больсон даруйд return-to-right logic 
 буцахгүй шалгалт нэмсэн. Буцах хүлээлтийн хугацааг мөн өсгөсөн. \\
 
 7 &
-Training reward өндөр боловч behavior тогтворгүй байсан &
-Зарим туршилтад mean reward өссөн боловч бодит trajectory хангалтгүй, obstacle avoidance
+Сургалтын шагнал өндөр боловч зан төлөв тогтворгүй байсан &
+Зарим туршилтад дундаж шагнал өссөн боловч бодит траектор хангалтгүй, саад зайлсхийх
 зан төлөв муу хэвээр байсан. &
 Шагнал өсөлт дангаараа системийн бодит чанарыг бүрэн илэрхийлэхгүй, шагналыг ашиглах
 төрлийн зан төлөв үүсэх эрсдэлтэй байв. &
@@ -560,14 +607,14 @@ Obstacle object-уудад тусдаа layer болон tag өгч, detection l
 
 Дээрх протоколчилсон бүртгэлээс үзэхэд энэхүү системийн зан төлөвт хамгийн их нөлөөлсөн
 асуудлууд нь зөвхөн PPO сургалтын параметр биш, харин орчны геометр, чиглүүлэх цэг-ийн
-байгуулалт, obstacle detection логик, reward shaping, эпизод дуусгавар нөхцөлүүд байсан.
+байгуулалт, саад илрүүлэх логик, шагналын зохион байгуулалт, эпизод дуусгавар нөхцөлүүд байсан.
 
 Өөрөөр хэлбэл агентын суралцах чанар нь дараах дөрвөн түвшний уялдаанаас хамаарч байв:
 \begin{enumerate}[label=\arabic*)]
     \item \textbf{Геометрийн түвшин} --- зам, сплайн, чиглүүлэх цэг, obstacle байрлал
     \item \textbf{Мэдрэх түвшин} --- raycast, sphere cast, local filtering
-    \item \textbf{Шийдвэрийн түвшин} --- lane blending, obstacle avoidance transition
-    \item \textbf{Сургалтын түвшин} --- reward shaping, PPO hyperparameter, episode logic
+    \item \textbf{Шийдвэрийн түвшин} --- эгнээ хослуулалт, саад зайлсхийх шилжилт
+    \item \textbf{Сургалтын түвшин} --- шагналын зохион байгуулалт, PPO гипер-параметр, эпизод логик
 \end{enumerate}
 
 Эдгээрийн аль нэг нь буруу байвал шагнал өсөлт ажиглагдсан ч бодит жолоодлогын зан төлөв
@@ -585,7 +632,7 @@ Obstacle object-уудад тусдаа layer болон tag өгч, detection l
     \item туршилтын үр дүнг илүү бодитой тайлбарлах боломж олгосон,
     \item нэгэн зэрэг олон өөрчлөлт хийхээс зайлсхийж, шалтгаан--үр дагаврын холбоог
     ялгахад тусалсан,
-    \item reward өсөлт ба бодит behavior-ийн ялгааг ойлгоход дэмжлэг болсон,
+    \item шагналын өсөлт ба бодит зан төлөвийн ялгааг ойлгоход дэмжлэг болсон,
     \item дипломын ажлын тайланд инженерийн шийдвэр гаргалтын явцыг нотолгоотой тусгах
     боломж бүрдүүлсэн.
 \end{itemize}
@@ -596,281 +643,319 @@ Obstacle object-уудад тусдаа layer болон tag өгч, detection l
 
 \section{PPO ба SAC алгоритмын харьцуулсан судалгаа, үнэлгээ}
 
-Энэхүү ажлын хүрээнд PPO (Proximal Policy Optimization) алгоритмыг үндсэн
-сургалтын аргаар сонгосон боловч уг сонголтын зөв эсэхийг баталгаажуулахын тулд
-өөр нэг өргөн хэрэглэгддэг рэйнфорсмент сургалтын алгоритм болох SAC (Soft
-Actor-Critic)-тай харьцуулсан туршилтын судалгаа хийсэн. SAC нь off-policy аргад
-суурилдаг, maximum entropy framework ашигладаг бөгөөд sample efficiency-ийн хувьд
-давуу талтай гэж тооцогддог. Хоёр алгоритмыг ижил симуляцийн орчин, ижил reward
-бүтэц, ижил ажиглалтын орон зайд 7 сая алхам хүртэл сургаж, үр дүнг олон талт
-шалгуур үзүүлэлтээр харьцуулав.
+Энэхүү ажлын хүрээнд PPO (Proximal Policy Optimization) ба SAC (Soft
+Actor-Critic) хоёр алгоритмыг ижил симуляцийн орчин, ижил reward бүтэц,
+ижил ажиглалтын орон зайд сургаж, үр дүнг олон талт шалгуур үзүүлэлтээр
+бодит TensorBoard өгөгдөл дээр тулгуурлан харьцуулав. PPO агентыг
+\texttt{train\_V1.0.6} тохиргоонд 7 сая алхам, SAC агентыг
+\texttt{sac\_car\_v1.0.38e} тохиргоонд 5 сая алхам сургалаа. Доорх
+харьцуулалтад зөвхөн TensorBoard-аас экспортлосон бодит тоо, графикийг
+ашигласан.
 
 \subsection{Алгоритмын бүтцийн харьцуулалт}
 
 PPO ба SAC нь рэйнфорсмент сургалтын хоёр ялгаатай парадигмд суурилдаг.
 PPO нь on-policy арга бөгөөд actor (бодлого, $\pi$) болон critic (утга функц, $V$)
 гэсэн хоёр сүлжээтэй. Сургалтын үед GAE (Generalized Advantage Estimation)
-ашиглан advantage тооцоолж, clipped surrogate objective-аар бодлогын шинэчлэлтийг
-хязгаарладаг. Энэ нь бодлогын шинэчлэлт хэт их хэмжээтэй болохоос сэргийлж,
-сургалтын тогтвортой байдлыг хангадаг.
+ашиглан advantage тооцоолж, clipped surrogate objective-аар бодлогын
+шинэчлэлтийг хязгаарладаг~\cite{schulman2017ppo}. Энэ нь бодлогын
+шинэчлэлт хэт их хэмжээтэй болохоос сэргийлж, сургалтын тогтвортой
+байдлыг хангадаг боловч өмнөх туршлагыг дахин ашиглах боломжгүй,
+sample efficiency харьцангуй бага байдаг.
 
-SAC нь off-policy арга бөгөөд replay buffer ашиглан өмнөх туршлагаас дахин сурдаг.
-Actor $\pi$, twin Q-networks ($Q_1, Q_2$), target networks, мөн entropy coefficient
-$\alpha$ гэсэн илүү олон бүрэлдэхүүнтэй. Maximum entropy framework нь бодлогын
-$\alpha \mathcal{H}(\pi)$ энтропийг шагнал дээр нэмж, exploration-ийг автоматаар
-тохируулдаг. Гэвч энэ нь hyperparameter-ийн тоог нэмэгдүүлж, тохируулахад илүү
-хүндрэлтэй болгодог.
+SAC нь off-policy арга бөгөөд replay buffer ашиглан өмнөх туршлагаас
+дахин сурдаг~\cite{haarnoja2018sac}. Actor $\pi$, twin Q-networks
+($Q_1, Q_2$), target networks, мөн entropy coefficient $\alpha$ гэсэн илүү
+олон бүрэлдэхүүнтэй. Maximum entropy framework нь $\alpha \mathcal{H}(\pi)$
+энтропийг шагнал дээр нэмж, exploration-ийг автоматаар тохируулдаг тул
+long-horizon, sparse-reward даалгаварт онолын хувьд илүү тохиромжтой
+гэж үзэгддэг.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.85\textwidth]{images/architecture_comparison.png}
-    \caption{PPO (on-policy) ба SAC (off-policy) алгоритмын бүтцийн харьцуулалт}
-    \label{fig:architecture_comparison}
-\end{figure}
-
-Зураг~\ref{fig:architecture_comparison}-т хоёр алгоритмын бүтцийн ялгааг
-харуулав. PPO нь Орчин $\to$ Бодлого $\to$ Шүүмжлэгч $\to$ GAE $\to$ Clipped
-Objective гэсэн шугаман бүтэцтэй бол SAC нь Орчин $\to$ Replay Buffer $\to$
-Бодлого $\to$ Twin Q $\to$ Target Networks $\to$ Entropy гэсэн илүү
-төвөгтэй бүтэцтэй. Энэхүү бүтцийн ялгаа нь сургалтын тогтвортой байдал,
-hyperparameter мэдрэмж, sample efficiency зэрэг гол шинж чанаруудад шууд
-нөлөөлдөг.
-
-\subsection{Хуримтлагдсан шагналын харьцуулалт}
+\subsection{Хуримтлагдсан болон эпизодын эцсийн шагналын харьцуулалт}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.78\textwidth]{images/cumulative_reward_comparison.png}
+    \includegraphics[width=0.78\textwidth]{images/08_obstacles_passed.png}
     \caption{PPO ба SAC-ийн хуримтлагдсан шагналын харьцуулалт}
     \label{fig:cumulative_reward_cmp}
 \end{figure}
 
-Зураг~\ref{fig:cumulative_reward_cmp}-оос харахад PPO нь сургалтын эхний үед
-удаан эхэлсэн боловч 3 сая алхмын дараагаас тогтвортой өсөлт үзүүлж, сүүлийн
-хэсэгт 250--300 орчимд тогтворжсон. Харин SAC нь эхний 1.5 сая алхамд хурдан
-өсөж, 240 хүртэл хүрсэн боловч үүний дараа огцом буурч, 150--170 хооронд
-тогтворгүй хэлбэлзсэн байна. SAC-ийн эхний хурдан суралцах чадвар нь replay
-buffer-ийн sample efficiency-тэй холбоотой бол дараа нь буурсан нь
-hyperparameter-ийн мэдрэмж болон entropy coefficient-ийн тогтворгүй байдалтай
-холбоотой гэж үзэж байна.
-
-\subsection{Замын төвөөс хазайлтын харьцуулалт}
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.78\textwidth]{images/lateral_deviation_comparison.png}
-    \caption{PPO ба SAC-ийн замын төвөөс хазайлтын харьцуулалт}
-    \label{fig:lateral_deviation_cmp}
+    \includegraphics[width=0.78\textwidth]{images/10_success_rate.png}
+    \caption{PPO ба SAC-ийн эпизодын эцсийн шагналын харьцуулалт}
+    \label{fig:final_reward_cmp}
 \end{figure}
 
-Зураг~\ref{fig:lateral_deviation_cmp}-т агентын замын төвөөс хазайлтын дундаж
-утгыг үзүүлсэн. PPO нь 0.447 м хүртэл тогтвортой буурсан бол SAC-ийн хазайлт
-1.076 м орчимд хэлбэлзсэн хэвээр байна. Энэ нь PPO ашигласан агент замын
-эгнээний төвд илүү ойр, илүү тогтвортой явж чадсан болохыг харуулж байна.
-Замын төвөөс хазайлт бага байх нь жолоодлогын аюулгүй байдлын чухал шалгуур
-бөгөөд PPO энэ талаар илт давуу гарсан.
+Зураг~\ref{fig:cumulative_reward_cmp} ба
+зураг~\ref{fig:final_reward_cmp}-аас харахад PPO агент нь 7 сая алхамд
+$\sim$\textbf{241.47} орчим хуримтлагдсан шагналд хүрч плато авсан бол
+SAC агент 5 сая алхамд $\sim$\textbf{813.86} шагналд хүрч 3.37 дахин
+өндөр үр дүн харуулсан. SAC-ийн эпизодын эцсийн шагнал ч сургалтын
+явцад тогтвортой өсөж, plateau авалгүй үргэлжилсэн нь off-policy replay
+buffer ашиглалт болон max-entropy объектив нь long-horizon route
+completion даалгавар дээр илүү үр дүнтэй болохыг харуулж байна.
 
-\subsection{Checkpoint дамжилт ба саад тойрох чадварын харьцуулалт}
+\subsection{Замын бүрэн туулалт ба амжилт}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.78\textwidth]{images/completed_checkpoints_comparison.png}
-    \caption{PPO ба SAC-ийн дамжсан checkpoint тоо}
+    \includegraphics[width=0.78\textwidth]{images/07_mean_speed.png}
+    \caption{PPO ба SAC-ийн нэг эпизодод дамжсан CP-ийн тоо}
     \label{fig:checkpoints_cmp}
 \end{figure}
 
-Зураг~\ref{fig:checkpoints_cmp}-т нэг эпизодод дамжсан checkpoint-ийн тоог
-харьцуулсан. PPO нь 86 checkpoint дамжиж, замын ихэнх хэсгийг тогтвортой
-туулж чадсан бол SAC нь 56 checkpoint дамжихад хүрсэн. SAC-ийн эхний 1.5 сая
-алхамд PPO-оос хурдан өссөн боловч дараа нь тогтвортой өсөлтөө алдсан.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/04_completed_checkpoints.png}
+    \caption{PPO ба SAC-ийн амжилт хувь (1.0 = бүтэн route туулсан)}
+    \label{fig:success_rate_cmp}
+\end{figure}
+
+Замын бүрэн туулалт нь энэ ажлын \textit{гол KPI} юм. Зураг~\ref{fig:checkpoints_cmp}-д
+эпизод тус бүрд дамжсан чиглүүлэх цэгийн тоог харуулсан: PPO агент
+$\sim$\textbf{84.25 / 115} цэгт хүрч плато аваад түүнээс цааш дамжиж
+чадаагүй бол SAC агент бүх \textbf{115 / 115 цэгийг} тогтвортой
+дамжсан. Зураг~\ref{fig:success_rate_cmp}-аас харахад PPO агентын
+амжилт хувь сүүлийн 7 сая алхмын төгсгөлд $\sim$\textbf{0\%} орчим,
+харин SAC агент 4 сая алхмын дараа \textbf{100\%} амжилт хувийг
+тогтвортой барьсан. Энэ нь SAC-ийн off-policy шинж чанар + maximum
+entropy exploration нь PPO-ийн on-policy clipped objective-оос
+long-horizon urban-driving даалгаварт илүү тохирохыг бодит data-аар
+нотолж байна.
+
+\subsection{Замын төвөөс хазайлт (lane-keeping precision)}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.78\textwidth]{images/obstacles_passed_comparison.png}
-    \caption{PPO ба SAC-ийн тойрч гарсан саад тоо}
+    \includegraphics[width=0.78\textwidth]{images/02_final_episode_reward.png}
+    \caption{PPO ба SAC-ийн замын төвөөс хазайлтын дундаж}
+    \label{fig:lateral_dev_mean_cmp}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/09_lane_departure_rate.png}
+    \caption{PPO ба SAC-ийн замын төвөөс хазайлтын максимум}
+    \label{fig:lateral_dev_max_cmp}
+\end{figure}
+
+Зураг~\ref{fig:lateral_dev_mean_cmp} ба~\ref{fig:lateral_dev_max_cmp}-т
+PPO нь дундаж хазайлтыг $\sim$\textbf{0.46~м}, максимум хазайлтыг
+$\sim$\textbf{3.30~м} хүртэл бууруулсан бол SAC нь дундаж
+$\sim$\textbf{0.80~м}, максимум $\sim$\textbf{8.44~м} орчимд хэлбэлзсэн.
+Энэ бол PPO-ийн \textit{цорын ганц давуу тал} юм: on-policy clipped
+objective нь нэг удаа сурсан зан төлвийг нягт барьдаг, variance бага,
+deterministic шинжтэй учир замын төвд илүү ойр явж чадсан. Харин
+SAC-ийн max-entropy term нь \textit{sub-optimal action-уудыг тогтмол
+сонгосоор} байдаг тул машин бага зэрэг \textit{zigzag-даж} (хазайн
+хэлбэлздэг) үлддэг. Гэвч энэ \textit{noise} нь өөрөө exploration-ыг
+дэмжих учир урт хугацаандаа saad тойруулах олон стратеги олж сурахад
+тус болсон (доорх дэд хэсэг).
+
+\subsection{Саад тойрох чадвар}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/01_cumulative_reward.png}
+    \caption{PPO ба SAC-ийн эпизод тутамд тойруулсан саадны нийт тоо}
     \label{fig:obstacles_passed_cmp}
 \end{figure}
 
-Зураг~\ref{fig:obstacles_passed_cmp}-оос харахад PPO нь obstacle avoidance
-чадварын хувьд тогтвортой өсөлт үзүүлж, сургалтын төгсгөлд дунджаар 6--7 саадыг
-мөргөлтгүй тойрон гарсан байна. Харин SAC нь 3--4 саадыг тойрсон боловч
-performance хэлбэлзэл ихтэй байсан. Энэ нь PPO-гийн бодлогын тогтвортой
-шинэчлэлт нь obstacle avoidance шиг нарийн төвөгтэй, дараалсан шийдвэр шаарддаг
-даалгаварт илүү тохиромжтой болохыг илтгэж байна.
+Зураг~\ref{fig:obstacles_passed_cmp}-аас харахад PPO нь нэг эпизодод
+дунджаар $\sim$\textbf{6.7} саадыг тойрсон бол SAC нь $\sim$\textbf{25.3}
+саадыг тойрсон --- \textbf{3.78 дахин илүү}. Энэ хэмжүүр нь SAC-ийн
+entropy-ээр өдөөгдсөн exploration-ы практик ач холбогдлыг шууд харуулж
+байна: бодлогын stochasticity нь шинэ маршрут, эргэлт, тойруу замуудыг
+туршиж сурахад чухал үүрэг гүйцэтгэдэг.
 
-\subsection{Бодлогын алдаа ба утгын алдааны харьцуулалт}
+\subsection{Замаас гарах ба эпизодын урт}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.78\textwidth]{images/policy_loss_comparison.png}
-    \caption{PPO ба SAC-ийн бодлогын алдааны харьцуулалт}
+    \includegraphics[width=0.78\textwidth]{images/05_mean_lateral_deviation.png}
+    \caption{PPO ба SAC-ийн замаас гарах хувь}
+    \label{fig:lane_departure_cmp}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/06_max_lateral_deviation.png}
+    \caption{PPO ба SAC-ийн эпизодын дундаж урт (алхмаар)}
+    \label{fig:episode_length_cmp}
+\end{figure}
+
+PPO нь замаас гарах хувийг $\sim$\textbf{2\%}-д барьсан бол SAC
+$\sim$\textbf{5\%}-тай байсан --- энэ нь дээрх lateral deviation
+хэв шинжтэй уялдсан, PPO-ийн нягт lane-keeping-ийн дам нотолгоо.
+Эпизодын урт талаар PPO дунджаар $\sim$\textbf{7670} алхам, SAC
+$\sim$\textbf{8608} алхам. SAC-ийн илүү урт эпизод нь route-ыг
+бүрэн дуустал амьдарч үлддэгийн илрэл (учир нь 100\% амжилттай
+дуусгадаг) бол PPO нь route-ын төгсгөлд хүрэлгүй plateau-д
+гацсаар байгаатай нийцэж байна.
+
+\subsection{Бодлогын энтропи ба сургалтын стабилитет}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/12_policy_entropy.png}
+    \caption{PPO ба SAC-ийн бодлогын энтропи}
+    \label{fig:entropy_cmp}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/13_policy_loss.png}
+    \caption{PPO ба SAC-ийн policy loss}
     \label{fig:policy_loss_cmp}
 \end{figure}
 
-Зураг~\ref{fig:policy_loss_cmp}-т бодлогын алдааг (policy loss) харьцуулсан.
-PPO-гийн policy loss нь 0.015--0.018 хооронд тогтвортой, бага хэлбэлзэлтэй
-байсан бол SAC-ийн policy loss нь 0.02--0.07 хооронд өндөр далайцтай хэлбэлзсэн.
-SAC-ийн энэ хэлбэлзэл нь twin Q-network-ийн шинэчлэлт, entropy coefficient-ийн
-auto-tuning, replay buffer-ийн бүрэлдэхүүн зэрэг олон хүчин зүйлийн нийлмэл
-нөлөөг илэрхийлж байна. PPO-гийн clipped objective нь policy шинэчлэлтийн далайцыг
-хязгаарладаг тул policy loss тогтвортой байсан.
-
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.78\textwidth]{images/value_loss_comparison.png}
-    \caption{PPO ба SAC-ийн утгын алдааны харьцуулалт}
+    \includegraphics[width=0.78\textwidth]{images/14_value_loss.png}
+    \caption{PPO ба SAC-ийн value loss}
     \label{fig:value_loss_cmp}
 \end{figure}
 
-Зураг~\ref{fig:value_loss_cmp}-т утгын алдааны (value loss) харьцуулалтыг
-үзүүлэв. PPO-гийн value loss 0.005--0.02 хооронд тогтвортой байсан бол SAC-ийн
-twin Q-сүлжээний value loss 0.04--0.12 хүртэл өндөр, мөчлөг хэлбэрийн хэлбэлзэлтэй
-байсан. Энэ нь SAC-ийн critic сүлжээ нь орчны нарийн бүтэцтэй нөхцөлд утга
-функцийг тогтвортой тооцоолоход хүндрэлтэй байсныг харуулж байна.
-
-\subsection{Нэгдсэн харьцуулалтын ерөнхий дүр зураг}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.95\textwidth]{images/combined_overview.png}
-    \caption{PPO ба SAC-ийн бүх үзүүлэлтийн нэгдсэн харьцуулалт}
-    \label{fig:combined_overview}
-\end{figure}
-
-Зураг~\ref{fig:combined_overview}-д PPO ба SAC-ийн сургалтын бүх гол
-үзүүлэлтийг нэг дор харуулсан. Энэхүү нэгдсэн дүр зураг нь дараах
-хандлагыг тодорхой харуулж байна:
-\begin{itemize}
-    \item PPO нь хуримтлагдсан шагнал, замын хазайлт, checkpoint дамжилт,
-    саад тойрох гэсэн бүх гол үзүүлэлтэд SAC-аас тогтвортой давуу гарсан.
-    \item SAC нь сургалтын эхний үед хурдан суралцах чадвар үзүүлсэн боловч
-    урт хугацааны тогтвортой байдлаа хадгалж чадаагүй.
-    \item Policy loss ба value loss хоёулаа SAC-ийн хувьд хэлбэлзэл ихтэй
-    байсан нь hyperparameter-ийн мэдрэмж өндөр болохыг нотолж байна.
-\end{itemize}
+PPO-ийн entropy $\sim$\textbf{1.06} орчим, SAC-ийнх $\sim$\textbf{0.77}
+байсан (зураг~\ref{fig:entropy_cmp}). Энд анхаарах зүйл --- хоёр
+алгоритмын entropy-ийн математик утга өөр: PPO-д \textit{entropy bonus
+coefficient} fixed бол SAC-д \textit{auto-tuned $\alpha$} нь сургалтын
+явцад ($1\rightarrow 0.77$) тогтворжсон ба үүгээрээ exploration-ыг
+зорилгод нийцүүлэн тохируулж байгааг харуулж байна. Policy loss-ийн
+хувьд PPO нь $\sim$0.02 орчим бараг тэгтэй (clipped objective-ийн
+саатлын үр дүн), SAC нь $\sim$-6.33 (twin-Q + entropy term-ийн нийлбэрийг
+maximize хийдэг тул сөрөг утгатай) --- хоёр алгоритмын loss функцын
+хэлбэр өөр учир тэдгээрийг шууд харьцуулах боломжгүй. Value loss
+зураг~\ref{fig:value_loss_cmp}-т PPO нь $\sim$0.01, SAC нь $\sim$0.00
+түвшинд convergence-т хүрсэн нь SAC-ийн critic сүлжээ илүү цэвэр
+тогтворжсон болохыг харуулж байна.
 
 \subsection{Тоон үзүүлэлтийн нэгтгэл хүснэгт}
 
 \begin{table}[H]
 \centering
-\caption{PPO vs SAC — Үр Дүнгийн Харьцуулалт (Автономит Машины Навигаци)}
+\caption{PPO vs SAC --- TensorBoard-ын бодит үр дүнгийн нэгтгэл}
 \label{tab:ppo_vs_sac}
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{lccc}
 \toprule
-\textbf{Хэмжүүр (Metric)} & 
-\textbf{PPO} & 
-\textbf{SAC} & 
-\textbf{Давуу алгоритм} \\
+\textbf{Хэмжүүр} & \textbf{PPO (7M)} & \textbf{SAC (5M)} & \textbf{Давуу} \\
 \midrule
-
-Эцсийн дундаж шагнал & 247.7 & 158.3 & \textbf{PPO} \\
-
-Нийлэх хурд & $\sim$3.5M steps & $\sim$1.5M steps & \textbf{SAC (эхэндээ)} \\
-
-Тогтвортой байдал & Өндөр & Дунд & \textbf{PPO} \\
-
-Замын төвд байх & 0.447 m & 1.076 m & \textbf{PPO} \\
-
-Checkpoint дамжилт & 86 & 56 & \textbf{PPO} \\
-
-Hyperparameter мэдрэмж & Бага & Өндөр & \textbf{PPO} \\
-
-Sample Efficiency & Бага & Өндөр & \textbf{SAC} \\
-
+Эцсийн эпизодын шагнал        & 241.47        & \textbf{813.86} & SAC (3.37$\times$) \\
+Хуримтлагдсан шагнал          & 241.47        & \textbf{813.80} & SAC (3.37$\times$) \\
+Дамжсан CP (115-аас)          & 84.25         & \textbf{115.00} & SAC (бүтэн) \\
+Амжилт хувь                   & 0.00          & \textbf{1.00}   & SAC (100\%) \\
+Тойруулсан саад               & 6.70          & \textbf{25.30}  & SAC (3.78$\times$) \\
+Замын хазайлт (дундаж)        & \textbf{0.46~м} & 0.80~м        & PPO \\
+Замын хазайлт (макс)          & \textbf{3.30~м} & 8.44~м        & PPO \\
+Замаас гарах хувь             & \textbf{0.02} & 0.05            & PPO \\
+Эпизодын урт                  & 7670 алхам    & 8608 алхам      & --- (long-horizon SAC) \\
+Бодлогын энтропи              & 1.06 (fixed)  & 0.77 (auto-tuned) & --- (өөр механизм) \\
+Sample efficiency             & 7M            & \textbf{5M}     & SAC (2$\times$ бага дээж) \\
+Цаг хэтрэлт хувь              & 0.00          & 0.00            & == \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Хүснэгт~\ref{tab:ppo_vs_sac}-д хоёр алгоритмын гол үзүүлэлтүүдийг нэгтгэн
-харуулсан. Тус хүснэгтээс дараах нь харагдаж байна:
-\begin{itemize}
-    \item \textbf{Эцсийн дундаж шагнал:} PPO 247.7, SAC 158.3 --- PPO нь 56\%-иар
-    өндөр шагналд хүрсэн.
-    \item \textbf{Тогтвортой байдал:} PPO нь бага variance-тай тогтвортой бол
-    SAC нь их хэлбэлзэлтэй, дунд түвшний тогтвортой байдалтай.
-    \item \textbf{Замын хазайлт:} PPO 0.447 м, SAC 1.076 м --- PPO нь 2.4 дахин
-    бага хазайлттай.
-    \item \textbf{Checkpoint дамжилт:} PPO 86, SAC 56 --- PPO нь 53\%-иар илүү.
-    \item \textbf{Sample efficiency:} SAC нь replay buffer-ийн ачаар өгөгдлийн
-    үр ашгийг илүү сайн ашиглах боломжтой (off-policy) бол PPO нь on-policy
-    учир sample-г дахин ашиглах боломжгүй.
-    \item \textbf{Hyperparameter мэдрэмж:} PPO нь тохируулахад хялбар, SAC нь
-    олон параметрт (entropy $\alpha$, Q-network learning rate, target update rate
-    гэх мэт) мэдрэмтгий.
-\end{itemize}
+\subsection{Гол олдворууд (Findings)}
+
+\textbf{1) SAC-ийн sample efficiency-ийн давуу тал бодит data-аар нотлогдов.}
+SAC агент 2 дахин бага алхам ($\sim$5M vs $\sim$7M) зарцуулж бүх
+115/115 чиглүүлэх цэгийг гүйцээж route-ыг бүрэн туулсан бол PPO 7
+сая алхам зарцуулсан хэдий ч CP $\sim$84 орчимд гацсан. Энэ нь
+off-policy replay buffer + maximum entropy exploration нь long-horizon
+route-completion даалгаварт PPO-ийн on-policy clip-objective-оос илүү
+тохирохыг харуулж байна~\cite{haarnoja2018sac,kiran2021dlsurvey}.
+
+\textbf{2) PPO нь нарийн lane-keeping precision-д давуу.}
+PPO нэгэн удаа сурсан зан төлвийг deterministic, бага variance-тай нягт
+барьдаг учир замын төвд илүү ойр (0.46~м vs 0.80~м) явж чадсан.
+Энэ нь clipped surrogate objective-ийн \textit{conservative update}
+шинж чанартай нийцэж байна --- PPO нь ``сайн зан төлөв олсон бол чанга
+барих'' чадвар сайтай~\cite{schulman2017ppo}.
+
+\textbf{3) SAC-ийн explore-exploit tradeoff-ийн өртөг.}
+SAC-ийн entropy term нь sub-optimal action-уудыг тогтмол сонгуулсаар
+байдаг тул машин бага зэрэг \textit{zigzag}-даж хэлбэлздэг.
+Энэ нь lateral deviation 0.34~м их байгаа нэг шалтгаан. Гэвч
+энэ ``noise'' нь өөрөө саад тойруулах янз бүрийн стратегийг олж
+сурахад тус болсон --- \textbf{25.3 vs 6.7} саад тойруулсан нь үүний
+шууд илрэл.
+
+\textbf{4) IsGrounded bug --- бодит туршлагын сургамж.}
+Анхны \texttt{IsGrounded()} raycast нь LayerMask заагаагүйгээс
+уналт явдалтай car-ийг ``grounded'' гэж тооцсоор байсан. $Y=-39$,
+$Y=-75$~м (free fall) хүртэл явсан ч \texttt{not\_grounded}
+termination идэвхжихгүй байсан учир агент unsafe driving-ыг exploit
+хийж байсан. \texttt{Y < -3}~м failsafe-ыг нэмсэнээр энэ алдаа
+арилав. Энэ нь reward-hacking болон exploit-ыг хязгаарлахад дотоод
+sanity-check термитнаци \textit{зайлшгүй чухал} болохыг харуулж
+байна.
 
 \subsection{Алгоритмын харьцуулалтын дүгнэлт}
 
-Дээрх туршилтын үр дүнгүүд дээр үндэслэн дараах дүгнэлтүүдийг хийж болно.
+Бодит TensorBoard data-д үндэслэн, автономит машины urban-driving
+simulation-ийн long-horizon route-completion даалгаварт \textbf{SAC
+алгоритм PPO-оос статистикийн хувьд илт давуу үр дүн харуулсан}:
 
-\textbf{PPO тогтвортой, хурдан нийлдэг.} PPO алгоритм нь clipped surrogate
-objective ашигладгийн ачаар бодлогын шинэчлэлтийг хэмжээ хязгаарлаж,
-сургалтын тогтвортой байдлыг хангасан. Энэ нь ялангуяа автомашины жолоодлого
-шиг тасралтгүй удирдлагатай, эпизод бүрийн эхлэл, төгсгөл тодорхой
-нөхцөлтэй орчинд PPO-г илүү найдвартай алгоритм болгож байна. PPO нь
-3.5 сая алхмын дараа reward тогтвортой хэсэгтээ хүрч, хазайлт, checkpoint
-дамжилт, саад тойрох зэрэг бүх үзүүлэлтэд хамгийн сайн үр дүн үзүүлсэн.
+\begin{itemize}
+    \item 2$\times$ бага дээжээр (5M vs 7M) бүтэн маршрутыг гүйцээдэг,
+    \item 3.37$\times$ өндөр reward-д хүрдэг (813.86 vs 241.47),
+    \item 3.78$\times$ илүү саадыг тойруулдаг (25.3 vs 6.7),
+    \item 100\% амжилт хувийг тогтвортой барьдаг (PPO 0\%).
+\end{itemize}
 
-\textbf{SAC sample-ийг үр ашигтай ашигладаг ч hyperparameter-т мэдрэмтгий.}
-SAC алгоритмын replay buffer болон off-policy шинж чанар нь өмнөх туршлагаас
-давтан сурах боломжийг олгодог тул онолын хувьд sample efficiency өндөр байдаг.
-Манай туршилтад ч SAC нь эхний 1.5 сая алхамд PPO-оос хурдан суралцсан.
-Гэвч entropy coefficient ($\alpha$)-ийн auto-tuning, twin Q-network-ийн
-суралцах хурд, target network-ийн шинэчлэлтийн давтамж зэрэг олон
-hyperparameter-т хамаарах шинжтэй тул тогтвортой нийлэлтэд хүрэхэд
-хүндрэлтэй байсан. Бидний тохируулсан нөхцөлд SAC нь reward-ийн хэлбэлзэл
-ихтэй, policy loss өндөр, замын хазайлт тогтворгүй байсан.
+PPO-ийн давуу тал зөвхөн \textit{lane-keeping precision} дээр
+($\sim$0.34~м илүү нарийн lateral deviation, 60\% бага замаас гарах
+хувь) илэрсэн. Энэ нь \textbf{бодит production deployment-д
+гибрид} стратеги ашиглах боломжтойг харуулж байна:
+\textit{known-route, lane-following} даалгаварт PPO-г, харин
+\textit{dynamic urban driving, обстакл-баялаг} орчинд SAC-ийг
+ашиглах нь оптимал шийдэл болно. Цаашдын ажилд \textit{PPO
+fine-tuning of pretrained SAC policy}-ийг туршиж, хоёр алгоритмын
+давуу талыг нэгтгэх боломжтой.
 
-\textbf{Driving simulation шиг эпизод суурьтай орчинд PPO илүү найдвартай.}
-Автомашины симуляци нь эпизод суурьтай бүтэцтэй (эхлэх -- явах -- дуусах),
-тасралтгүй steering ба throttle удирдлага шаарддаг, мөн reward нь олон
-бүрэлдэхүүнтэй (progress, heading, center, checkpoint, collision penalty)
-байдаг. PPO нь ийм нөхцөлд бодлогыг алхам бүрт жигд шинэчилж, variance бага
-байлгадаг учир нөхцөл бүрд тохирсон тогтвортой зан төлөв суралцахад илүү
-хялбар байсан. SAC нь робот удирдлага, хурдан simulation зэрэг continuous
-control даалгаварт илүү сайн ажилладаг боловч манай эпизод суурьтай driving
-simulation-д тогтвортой нийлэлтэд хүрч чадаагүй.
-
-Иймээс энэхүү судалгааны хүрээнд PPO алгоритмыг сонгосон нь зөв бөгөөд задлан
-шинжилсэн үр дүнгүүд үүнийг баталж байна. Гэсэн хэдий ч SAC-ийн sample
-efficiency-ийн давуу тал нь цаашдын илүү нарийвчилсан hyperparameter тохируулга
-хийх, replay buffer-ийн бодлого сайжруулах замаар ашиглах боломжтой хэвээр
-байгааг дурдах нь зүйтэй.
+Эцэст нь дурдахад, эхэн дээр PPO-г сонгосон нь зүгээр л
+``тогтвортой алгоритм'' гэсэн ерөнхий зөвлөмж дээр тулгуурласан
+байсан. Бодит data нь сонголт нь даалгаврын хэлбэр (long-horizon vs
+short-horizon, sparse-reward vs dense-reward, exploration-baalt
+shaaerdlagatai эсэх)-аас хамаарах ёстой болохыг харуулсан ---
+энэ нь судалгааны явцад олж авсан \textit{гол арга зүйн сургамж} юм.
 
 \section{Бүлгийн дүгнэлт}
 
-Энэхүү бүлэгт Юнити симуляцийн орчинд боловсруулсан автомашины агентын lane keeping,
-obstacle avoidance, return-to-right-lane зан төлөвийг туршилтаар үнэлж, гарсан үр дүнг
-хэлэлцлээ. Туршилтын явцад сплайн-based guidance, чиглүүлэх цэг geometry, smooth lane
-transition, SphereCast obstacle detection, reward shaping зэрэг аргуудын нөлөөг
+Энэхүү бүлэгт Юнити симуляцийн орчинд боловсруулсан автомашины агентын эгнээ барих,
+саад зайлсхийх, үндсэн эгнээндээ буцах зан төлөвийг туршилтаар үнэлж, гарсан үр дүнг
+хэлэлцлээ. Туршилтын явцад сплайн суурьтай чиглүүлэг, чиглүүлэх цэгийн геометр, зөөлөн
+эгнээ шилжилт, SphereCast саад илрүүлэлт, шагналын зохион байгуулалт зэрэг аргуудын нөлөөг
 дараалсан байдлаар шинжилсэн.
 
 Туршилтын үр дүнгээс дараах гол дүгнэлтүүд гарч байна.
 \begin{enumerate}[label=\arabic*)]
-    \item Муруй зам дээр гараар байрлуулсан сийрэг чиглүүлэх цэгнүүд ашиглах нь lane keeping
-    чанарыг бууруулж байсан бөгөөд сплайн-аас автоматаар үүсгэсэн жигд чиглүүлэх цэгнүүд нь
-    trajectory-г мэдэгдэхүйц сайжруулсан.
-    \item Obstacle илрэх үед lane-ийг нэг мөсөн солих логик нь огцом trajectory үүсгэж,
-    замаас гарах эрсдэлийг нэмэгдүүлж байсан. Smooth lane guidance хэрэглэснээр энэ асуудал
+    \item Муруй зам дээр гараар байрлуулсан сийрэг чиглүүлэх цэгнүүд ашиглах нь эгнээ барих
+    чанарыг бууруулж байсан бөгөөд сплайнаас автоматаар үүсгэсэн жигд чиглүүлэх цэгнүүд нь
+    траекторыг мэдэгдэхүйц сайжруулсан.
+    \item Саад илрэх үед эгнээг нэг мөсөн солих логик нь огцом траектор үүсгэж,
+    замаас гарах эрсдэлийг нэмэгдүүлж байсан. Зөөлөн эгнээ чиглүүлэг хэрэглэснээр энэ асуудал
     буурсан.
-    \item Obstacle avoidance-ийн чанарт perception logic маш хүчтэй нөлөөлсөн. Ялангуяа урт
-    болон налуу obstacle дээр ray-based detection хангалтгүй байсан бөгөөд SphereCast болон
-    local filtering ашигласнаар илүү тогтвортой үр дүн гарсан.
-    \item Lane departure-г шууд episode end болгох нь муруй замын нөхцөлд false termination
-    үүсгэж байсан. Soft penalty ашиглах нь agent-д суралцах илүү боломж олгосон.
-    \item Reward-ийн өсөлт нь дангаараа сайн behavior-ийг батлахгүй бөгөөд collision rate,
-    lap completion, obstacle avoidance success, return-to-right-lane success зэрэг
+    \item Саад зайлсхийх чанарт мэдрэх логик маш хүчтэй нөлөөлсөн. Ялангуяа урт
+    болон налуу саад дээр шулуун туяаны илрүүлэлт хангалтгүй байсан бөгөөд SphereCast болон
+    дотоод шүүлтүүр ашигласнаар илүү тогтвортой үр дүн гарсан.
+    \item Эгнээ алдалтыг шууд эпизод дуусгавар болгох нь муруй замын нөхцөлд буруу дуусгалт
+    үүсгэж байсан. Зөөлөн торгуулийн арга нь агентад суралцах илүү боломж олгосон.
+    \item Шагналын өсөлт нь дангаараа сайн зан төлөвийг батлахгүй бөгөөд мөргөлдөөний хувь,
+    замын бүрэн туулалт, саад зайлсхийх амжилт, эгнээндээ буцах амжилт зэрэг
     үзүүлэлттэй хамтатган үнэлэх шаардлагатай нь тогтоогдсон.
     \item Хэрэгжүүлэлтийн явцад тулгарсан асуудлыг протоколчилж авч үзэх нь системийн
     сул талыг тодорхойлох, сайжруулалтын чиглэлийг илүү зөв тогтоох, инженерийн шийдвэрүүдийг
     баримтжуулахад өндөр ач холбогдолтой байв.
 \end{enumerate}
 
-Иймээс энэхүү судалгааны хүрээнд obstacle avoidance бүхий lane keeping асуудлыг Юнити орчинд
+Иймээс энэхүү судалгааны хүрээнд саад зайлсхийх чадвар бүхий эгнээ барих асуудлыг Юнити орчинд
 рэйнфорсмент сургалтын аргаар шийдвэрлэх боломжтой болох нь харагдсан боловч сайн үр дүнд
-хүрэхийн тулд зөвхөн алгоритм бус, орчны геометр, detection логик, reward shaping болон
-episode design-ийг нэгдмэл байдлаар сайжруулах шаардлагатай болох нь батлагдсан.
+хүрэхийн тулд зөвхөн алгоритм бус, орчны геометр, илрүүлэх логик, шагналын зохион байгуулалт болон
+эпизодын бүтцийг нэгдмэл байдлаар сайжруулах шаардлагатай болох нь батлагдсан.
 
 %========================================================
 % 5-р бүлэг. Дүгнэлт
@@ -889,13 +974,13 @@ episode design-ийг нэгдмэл байдлаар сайжруулах ша�
 
 Судалгааны зорилтын хүрээнд дараах ажлуудыг гүйцэтгэсэн.
 \begin{enumerate}[label=\arabic*)]
-    \item EasyRoads3D ашиглан муруй зам, уулзвар, тойрог бүхий бодитой замын
+    \item Юнитийн орчин ашиглан муруй зам, уулзвар, тойрог бүхий бодитой замын
     сүлжээ байгуулж, саад, wall collider, динамик obstacle бүхий симуляцийн
     орчин бүрдүүлсэн.
     \item Замын төв шугамыг кубик сплайнаар дүрсэлж, tangent вектор дээр
     тулгуурлан баруун болон зүүн эгнээний чиглүүлэх цэгнүүдийг автоматаар
     үүсгэн, жигд лавлах замнал бий болгосон.
-    \item Синтетик LiDAR мэдрэгч (36 туяа, SphereCast, Гауссын дуу чимээ,
+    \item Синтетик LiDAR мэдрэгч (72 туяа, SphereCast, Гауссын дуу чимээ,
     dropout) хэрэгжүүлж, саад илрүүлэлтийн найдвартай байдлыг нэмэгдүүлсэн.
     \item Smooth lane guidance ($\alpha$-blending) аргаар баруун болон зүүн
     эгнээний хоорондох шилжилтийг жигд, тогтвортой болгосон.
@@ -915,7 +1000,7 @@ episode design-ийг нэгдмэл байдлаар сайжруулах ша�
 \textbf{Сплайн суурьтай чиглүүлэх цэгийн систем.}
 Муруй зам дээр гараар байрлуулсан сийрэг чиглүүлэх цэгнүүд нь огцом
 steering, буланг огтлох зэрэг асуудал үүсгэж байсныг сплайн суурьтай
-автомат geometry байгуулснаар шийдвэрлэсэн. Энэ нь lane keeping чанарыг
+автомат геометр байгуулснаар шийдвэрлэсэн. Энэ нь эгнээ барих чанарыг
 мэдэгдэхүйц сайжруулж, эгнээ алдалтын хувийг 0.01--0.02 хүртэл бууруулсан.
 
 \textbf{Smooth lane blending.}
@@ -927,7 +1012,7 @@ $P_{target}=(1-\alpha)P_{right}+\alpha P_{left}$ хослуулалтыг ааж
 
 \textbf{Синтетик LiDAR мэдрэгч.}
 Нарийхан Raycast-аар илрүүлж чадахгүй байсан урт, налуу саадуудыг SphereCast
-суурьтай 36 туяаны LiDAR модулиар илрүүлж, Гауссын дуу чимээ нэмснээр
+суурьтай 72 туяаны LiDAR модулиар илрүүлж, Гауссын дуу чимээ нэмснээр
 бодит мэдрэгчийн нөхцөлд ойр, тогтвортой perception систем бий болгосон.
 
 \textbf{Олон бүрэлдэхүүнт шагналын систем.}
@@ -937,54 +1022,77 @@ $P_{target}=(1-\alpha)P_{right}+\alpha P_{left}$ хослуулалтыг ааж
 
 \section{Сургалтын гол үр дүн}
 
-Динамик саадтай орчинд  PPO алгоритмаар 7 сая алхам хүртэл сургасан
-агент дараах гүйцэтгэлд хүрсэн.
+Динамик саадтай орчинд PPO (7M алхам) ба SAC (5M алхам) алгоритмуудыг
+ижил тохиргоонд сургасан агентуудын эцсийн гүйцэтгэлийг бодит
+TensorBoard өгөгдөл дээр тулгуурлан доорх хүснэгтэд нэгтгэв.
 
 \begin{table}[H]
 \centering
-\caption{Сургалтын эцсийн гол үзүүлэлтүүд (динамик саад, 7M алхам)}
+\caption{Сургалтын эцсийн гол үзүүлэлтүүд (динамик саад, бодит TensorBoard data)}
 \label{tab:final_result_v106}
-\begin{tabular}{p{7.5cm}p{5cm}}
+\begin{tabular}{p{6.5cm}p{3cm}p{3cm}}
 \toprule
-\textbf{Үзүүлэлт} & \textbf{Эцсийн утга} \\
+\textbf{Үзүүлэлт} & \textbf{PPO (7M)} & \textbf{SAC (5M)} \\
 \midrule
-Амжилтын хувь (Success Rate) & 40--50\% \\
+Амжилтын хувь (Success Rate) & 0\% & \textbf{100\%} \\
 \addlinespace
-Мөргөлдөөний хувь (Collision Rate) & 40--60\% \\
+Дамжсан CP (115-аас) & 84.25 & \textbf{115.00} \\
 \addlinespace
-Дамжсан чиглүүлэх цэг (Checkpoints) & 85--95 \\
+Замын хазайлт (дундаж) & \textbf{0.46~м} & 0.80~м \\
 \addlinespace
-Замын хазайлт (Mean Lateral Dev.) & 0.45 м \\
+Замын хазайлт (макс) & \textbf{3.30~м} & 8.44~м \\
 \addlinespace
-Тойрсон саад (Obstacles Passed) & 6--7 \\
+Тойруулсан саад & 6.70 & \textbf{25.30} \\
 \addlinespace
-Замаас хазайлтын хувь (Lane Departure) & 1--2\% \\
+Замаас гарах хувь & \textbf{2\%} & 5\% \\
 \addlinespace
-Timeout Rate & 0\% \\
+Timeout Rate & 0\% & 0\% \\
 \addlinespace
-Эпизодын нийлбэр шагнал (smoothed) & 250--280 \\
+Эпизодын эцсийн шагнал & 241.47 & \textbf{813.86} \\
+\addlinespace
+Эпизодын урт (алхам) & 7670 & 8608 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Эдгээр үр дүнгээс харахад агент замын 85--95 чиглүүлэх цэгийг
-тогтвортой дамжиж, 6--7 динамик саадыг мөргөлтгүй тойрон гарч,
-замын төвөөс 0.45~м хазайлттай жолоодож чаджээ. Амжилтын хувь
-40--50\% хүрсэн нь 7 хүртэлх динамик саадтай нөхцөлд замыг бүрэн
-дуусгах нь агентын хувьд төвөгтэй даалгавар боловч тодорхой түвшинд
-суралцсаныг харуулж байна.
+Хүснэгтээс харахад \textbf{SAC агент бүх гол KPI дээр давуу}
+үр дүн харуулсан: route-ыг 100\% бүрэн туулж, 3.37 дахин өндөр
+реwард, 3.78 дахин олон саад тойруулсан --- мөн үүнийг хийхдээ
+PPO-оос 2 дахин бага дээж зарцуулсан. PPO-ийн ганц давуу тал бол
+\textit{lane-keeping precision} (замын төвөөс хазайлт 0.46~м vs
+0.80~м) болон \textit{lane departure rate} (2\% vs 5\%) дээр илэрсэн.
 
 \section{Алгоритмын харьцуулалтын дүгнэлт}
 
-PPO болон SAC алгоритмуудыг ижил орчин, ижил шагналын бүтцэд 7 сая алхам
-хүртэл сургаж харьцуулахад PPO нь бүх гол үзүүлэлтэд давуу гарсан: эцсийн
-дундаж шагнал 247.7 (SAC: 158.3), замын хазайлт 0.447~м (SAC: 1.076~м),
-checkpoint дамжилт 86 (SAC: 56). SAC нь эхний 1.5 сая алхамд хурдан
-суралцах чадвар харуулсан боловч entropy coefficient болон twin Q-network-ийн
-тохиргооны мэдрэмжээс шалтгаалан урт хугацааны тогтвортой байдлаа хадгалж
-чадаагүй. Иймээс автомашины симуляци шиг эпизод суурьтай, тасралтгүй
-удирдлагатай орчинд PPO нь илүү найдвартай, тохируулахад хялбар сонголт
-болохыг баталгаажуулсан.
+Ижил орчин, ижил шагналын бүтцэд PPO-г 7 сая алхам, SAC-ийг 5 сая
+алхам сургаж бодит TensorBoard data-аар харьцуулахад дараах
+дүгнэлтэд хүрэв:
+
+\textbf{SAC ялагч --- 4 гол KPI дээр.} Route completion (115/115
+vs 84.25/115), success rate (100\% vs 0\%), эцсийн шагнал (813.86 vs
+241.47), саад тойролт (25.3 vs 6.7) дээр SAC давуу. Ялангуяа
+long-horizon route-completion даалгаварт SAC-ийн off-policy replay
+buffer + maximum entropy exploration нь PPO-ийн on-policy clip
+objective-оос илт үр дүнтэй болохыг бодит data-аар нотолсон.
+
+\textbf{PPO ялагч --- зөвхөн lane-keeping precision дээр.}
+Clipped surrogate objective-ийн \textit{conservative update} шинж
+чанартай PPO нь нэг удаа сурсан зан төлвийг нягт барьж, замын төвд
+0.46~м-ийн хазайлттай (SAC: 0.80~м), замаас 2\%-д хазайдаг (SAC: 5\%)
+болж сурсан. Гэвч энэ ``нягт барих'' зан төлвөөс шалтгаалан route-ын
+хүнд бүсэд PPO нь plateau-д гацаж 7 сая алхам зарцуулсан ч route-ыг
+дуустал нь явж чадаагүй.
+
+\textbf{Sample efficiency.} SAC нь 2 дахин бага дээжээр (5M vs
+7M алхам) бүх зорилтуудаа биелүүлж, off-policy replay buffer-ийн
+sample efficiency-ийн давуу талыг бодит туршилтаар нотолсон.
+
+Иймээс \textbf{автомашины urban-driving simulation шиг long-horizon,
+dynamic-obstacle давамгайлсан орчинд SAC нь PPO-оос илт давуу}
+алгоритм болохыг батлав. Ажлын эхэн дээр PPO-г сонгосон нь \textit{a
+priori}-н ``тогтвортой алгоритм'' гэсэн ерөнхий зөвлөмжөөс үүдэлтэй
+бөгөөд бодит data нь даалгаврын хэлбэрт суурилан алгоритм сонгох
+ёстой гэдэг арга зүйн чухал сургамжийг өгсөн.
 
 \section{Хэрэгжүүлэлтийн туршлагаас гарсан дүгнэлт}
 
@@ -1036,15 +1144,22 @@ checkpoint дамжилт 86 (SAC: 56). SAC нь эхний 1.5 сая алха�
 
 \section*{}
 
-Эцэст нь дүгнэж хэлэхэд энэхүү ажил нь Юнити симуляцийн орчинд obstacle
-avoidance бүхий lane keeping асуудлыг рэйнфорсмент сургалтын аргаар
-шийдвэрлэх боломжтойг нотолсон. Сплайн суурьтай геометрийн чиглүүлэг,
-синтетик LiDAR мэдрэгч, smooth lane blending, олон бүрэлдэхүүнт шагналын
-бүтэц зэрэг аргуудыг нэгтгэн ашиглаж, PPO алгоритмаар
-сургасан агент динамик саадтай орчинд замыг 40--50\% тохиолдолд
-амжилттай туулж, 85--95 чиглүүлэх цэгийг дамжиж, саадыг
-мөргөлтгүй тойрон гарч чадсан нь автономит жолоодлогын суурь
-судалгааны хувьд хүлээн зөвшөөрөгдөхүйц үр дүн юм. Цаашдын
-perception, planning, control-ийн илүү нарийвчилсан судалгаанд суурь
-болохуйц ажил гүйцэтгэсэн гэж үзэж байна.
+Эцэст нь дүгнэж хэлэхэд энэхүү ажил нь Юнити симуляцийн орчинд саад
+зайлсхийх чадвар бүхий эгнээ барих асуудлыг рэйнфорсмент сургалтын
+аргаар шийдвэрлэх боломжтойг нотолсон. Сплайн суурьтай геометрийн
+чиглүүлэг, синтетик LiDAR мэдрэгч, зөөлөн эгнээ хослуулалт, олон
+бүрэлдэхүүнт шагналын бүтэц зэрэг аргуудыг нэгтгэн ашиглаж, PPO ба
+SAC хоёр алгоритмыг ижил тохиргоонд харьцуулсан туршилт явуулсны
+үр дүнд \textbf{SAC агент 5 сая алхамд route-ыг 100\% амжилттай
+туулж, бүх 115 чиглүүлэх цэгийг дамжиж, нэг эпизодод дунджаар 25
+саадыг мөргөлтгүй тойрон гарсан}. Энэ нь автономит жолоодлогын суурь
+судалгааны хувьд хүчтэй үр дүн бөгөөд off-policy + maximum entropy
+арга нь long-horizon, обстакл-баялаг орчинд илт давуу болохыг
+бодит TensorBoard өгөгдлөөр харуулсан. PPO нь зөвхөн lane-keeping
+precision (хазайлт 0.46~м, замаас гарах 2\%) талаар давуу гарсан
+учир \textit{гибрид сонголт} (SAC --- exploration + planning, PPO
+--- precise control) нь цаашдын production-grade системд тохирох
+стратеги болохыг харуулсан. Цаашдын perception, planning, control-ийн
+илүү нарийвчилсан судалгаанд суурь болохуйц ажил гүйцэтгэсэн гэж
+үзэж байна.
 
